@@ -1,0 +1,3626 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>⚡ Electronics Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Exo+2:wght@300;400;600;700;900&family=Orbitron:wght@400;700;900&display=swap"
+        rel="stylesheet">
+    <style>
+        /* ═══════════════════════════ RESET & ROOT ═══════════════════════════ */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased
+        }
+
+        :root {
+            --bg: #04080f;
+            --panel: #080e1a;
+            --card: #0c1422;
+            --card2: #101c2e;
+            --border: #1a3050;
+            --border2: #0e2040;
+            --glow: #1e4a7a;
+            --text: #cdd9e8;
+            --subtext: #4a6080;
+            --dim: #2a3a50;
+            --accent: #00d4ff;
+            --accent2: #00ff88;
+            --accent3: #ff6b35;
+            --warn: #ffc107;
+            --danger: #ff3d5a;
+            --purple: #b060ff;
+            --pink: #ff4da6;
+            --wire: #00d4ff;
+            --btn: #0e1e32;
+            --select: #1040a0;
+            --sim-green: #00ff88;
+            --sim-amber: #ffc107;
+            --sim-red: #ff3d5a;
+            --font-main: 'Exo 2', sans-serif;
+            --font-mono: 'Share Tech Mono', monospace;
+            --font-title: 'Orbitron', sans-serif;
+            --radius: 8px;
+            --radius-sm: 5px;
+            --shadow: 0 4px 24px rgba(0, 0, 0, .6);
+            --transition: .15s ease;
+        }
+
+        .theme-light {
+            --bg: #eef2f7;
+            --panel: #f8fafc;
+            --card: #ffffff;
+            --card2: #f0f4f8;
+            --border: #c8d8e8;
+            --border2: #dce8f0;
+            --glow: #a0c4e0;
+            --text: #1a2a3a;
+            --subtext: #6080a0;
+            --dim: #90a8c0;
+            --accent: #0070c0;
+            --accent2: #008850;
+            --accent3: #d04010;
+            --warn: #c08000;
+            --danger: #c02030;
+            --purple: #7030c0;
+            --pink: #c03080;
+            --wire: #0070c0;
+            --btn: #dce8f4;
+            --select: #4080c0;
+        }
+
+        .theme-neon {
+            --bg: #000;
+            --panel: #030303;
+            --card: #060606;
+            --card2: #090909;
+            --border: #00ff44;
+            --border2: #004422;
+            --glow: #00ff44;
+            --text: #00ff88;
+            --subtext: #007744;
+            --dim: #003322;
+            --accent: #00ffff;
+            --accent2: #ff00ff;
+            --accent3: #ffff00;
+            --warn: #ffff00;
+            --danger: #ff0040;
+            --purple: #ff00ff;
+            --pink: #ff00aa;
+            --wire: #00ffff;
+            --btn: #001a00;
+            --select: #00aa44;
+        }
+
+        html,
+        body {
+            height: 100%;
+            overflow: hidden
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font-main);
+            display: flex;
+            flex-direction: column
+        }
+
+        /* ═══════════════════════════ SCROLLBARS ═══════════════════════════ */
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 3px
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent)
+        }
+
+        /* ═══════════════════════════ AUTH SCREEN ═══════════════════════════ */
+        #auth-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 9000;
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image:
+                radial-gradient(circle at 20% 20%, rgba(0, 212, 255, .06) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0, 255, 136, .04) 0%, transparent 50%);
+        }
+
+        #auth-grid {
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(var(--border2) 1px, transparent 1px), linear-gradient(90deg, var(--border2) 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: .4;
+            pointer-events: none;
+        }
+
+        #auth-card {
+            position: relative;
+            z-index: 1;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 48px 44px;
+            width: 420px;
+            box-shadow: 0 0 80px rgba(0, 212, 255, .08), 0 20px 60px rgba(0, 0, 0, .6);
+            animation: authIn .4s cubic-bezier(.34, 1.56, .64, 1);
+        }
+
+        @keyframes authIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(.97)
+            }
+
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        .auth-logo {
+            text-align: center;
+            margin-bottom: 28px
+        }
+
+        .auth-logo .icon {
+            font-size: 42px;
+            display: block;
+            margin-bottom: 6px;
+            filter: drop-shadow(0 0 16px var(--accent))
+        }
+
+        .auth-logo h1 {
+            font-family: var(--font-title);
+            font-size: 22px;
+            color: var(--accent);
+            letter-spacing: 3px;
+            font-weight: 900
+        }
+
+        .auth-logo p {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--subtext);
+            margin-top: 4px;
+            letter-spacing: 1px
+        }
+
+        .auth-mode-tabs {
+            display: flex;
+            background: var(--card2);
+            border-radius: var(--radius);
+            padding: 4px;
+            gap: 4px;
+            margin-bottom: 24px
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 8px;
+            border: none;
+            border-radius: var(--radius-sm);
+            background: transparent;
+            color: var(--subtext);
+            font-family: var(--font-main);
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition)
+        }
+
+        .auth-tab.active {
+            background: var(--select);
+            color: #fff;
+            box-shadow: 0 2px 8px rgba(0, 64, 160, .4)
+        }
+
+        .auth-field {
+            margin-bottom: 14px
+        }
+
+        .auth-field label {
+            display: block;
+            font-size: 11px;
+            font-family: var(--font-mono);
+            color: var(--subtext);
+            margin-bottom: 6px;
+            letter-spacing: .5px
+        }
+
+        .auth-field input {
+            width: 100%;
+            background: var(--card2);
+            color: var(--text);
+            border: 1px solid var(--border2);
+            border-radius: var(--radius-sm);
+            padding: 11px 14px;
+            font-family: var(--font-mono);
+            font-size: 13px;
+            outline: none;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        .auth-field input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(0, 212, 255, .12)
+        }
+
+        .auth-msg {
+            min-height: 20px;
+            font-size: 12px;
+            font-family: var(--font-mono);
+            margin-bottom: 10px;
+            padding: 0 2px
+        }
+
+        .auth-msg.err {
+            color: var(--danger)
+        }
+
+        .auth-msg.ok {
+            color: var(--accent2)
+        }
+
+        .auth-submit {
+            width: 100%;
+            background: linear-gradient(135deg, var(--accent), var(--select));
+            color: #fff;
+            border: none;
+            padding: 13px;
+            border-radius: var(--radius);
+            font-family: var(--font-title);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all .2s;
+            box-shadow: 0 4px 20px rgba(0, 212, 255, .25);
+        }
+
+        .auth-submit:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 28px rgba(0, 212, 255, .4)
+        }
+
+        .auth-submit:active {
+            transform: none
+        }
+
+        .auth-info {
+            text-align: center;
+            margin-top: 16px;
+            font-size: 11px;
+            font-family: var(--font-mono);
+            color: var(--subtext)
+        }
+
+        .auth-info span {
+            color: var(--accent);
+            cursor: pointer;
+            text-decoration: underline
+        }
+
+        .auth-users-badge {
+            margin-top: 16px;
+            padding: 8px 12px;
+            background: var(--card2);
+            border-radius: var(--radius-sm);
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--subtext);
+            text-align: center;
+            border: 1px solid var(--border2);
+        }
+
+        /* ═══════════════════════════ TOP BAR ═══════════════════════════ */
+        #topbar {
+            height: 54px;
+            background: var(--panel);
+            border-bottom: 1px solid var(--border2);
+            display: flex;
+            align-items: center;
+            padding: 0 14px;
+            gap: 6px;
+            flex-shrink: 0;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, .4);
+            z-index: 100;
+        }
+
+        .topbar-logo {
+            font-family: var(--font-title);
+            font-size: 16px;
+            color: var(--accent);
+            font-weight: 900;
+            letter-spacing: 2px;
+            flex-shrink: 0
+        }
+
+        .topbar-logo span {
+            color: var(--accent2);
+            font-size: 10px;
+            font-family: var(--font-mono);
+            display: block;
+            letter-spacing: 1px;
+            margin-top: -2px
+        }
+
+        .topbar-sep {
+            width: 1px;
+            height: 28px;
+            background: var(--border2);
+            margin: 0 4px;
+            flex-shrink: 0
+        }
+
+        .topbar-user {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 10px;
+            background: var(--card2);
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            font-size: 12px;
+            font-family: var(--font-mono);
+            color: var(--accent2);
+            flex-shrink: 0;
+        }
+
+        .topbar-user .avatar {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 700;
+            color: #000
+        }
+
+        .topbar-spacer {
+            flex: 1
+        }
+
+        .tb-btn {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: var(--btn);
+            color: var(--text);
+            border: 1px solid var(--border2);
+            padding: 5px 10px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-family: var(--font-main);
+            font-size: 11px;
+            font-weight: 700;
+            transition: all .15s;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .tb-btn:hover {
+            background: var(--card2);
+            border-color: var(--border);
+            color: var(--accent)
+        }
+
+        .tb-btn.accent {
+            background: rgba(0, 212, 255, .15);
+            border-color: rgba(0, 212, 255, .4);
+            color: var(--accent)
+        }
+
+        .tb-btn.green {
+            background: rgba(0, 255, 136, .1);
+            border-color: rgba(0, 255, 136, .3);
+            color: var(--accent2)
+        }
+
+        .tb-btn.danger {
+            background: rgba(255, 61, 90, .1);
+            border-color: rgba(255, 61, 90, .3);
+            color: var(--danger)
+        }
+
+        .tb-btn .icon {
+            font-size: 13px
+        }
+
+        .theme-pill {
+            display: flex;
+            background: var(--card2);
+            border: 1px solid var(--border2);
+            border-radius: 20px;
+            padding: 2px;
+            gap: 2px
+        }
+
+        .t-opt {
+            padding: 3px 10px;
+            border: none;
+            background: transparent;
+            color: var(--subtext);
+            border-radius: 16px;
+            cursor: pointer;
+            font-size: 10px;
+            font-family: var(--font-mono);
+            transition: all .15s
+        }
+
+        .t-opt.active {
+            background: var(--select);
+            color: #fff
+        }
+
+        /* ═══════════════════════════ MAIN LAYOUT ═══════════════════════════ */
+        #main {
+            display: flex;
+            flex: 1;
+            overflow: hidden
+        }
+
+        /* ═══════════════════════════ LEFT PANEL ═══════════════════════════ */
+        #left {
+            width: 220px;
+            background: var(--panel);
+            border-right: 1px solid var(--border2);
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        #left-tabs {
+            display: flex;
+            background: var(--card2);
+            border-bottom: 1px solid var(--border2);
+            flex-shrink: 0
+        }
+
+        .l-tab {
+            flex: 1;
+            padding: 9px 4px;
+            border: none;
+            background: transparent;
+            color: var(--subtext);
+            font-family: var(--font-mono);
+            font-size: 10px;
+            cursor: pointer;
+            transition: all .15s;
+            letter-spacing: .5px;
+            border-bottom: 2px solid transparent
+        }
+
+        .l-tab.active {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+            background: var(--panel)
+        }
+
+        .l-pane {
+            display: none;
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding-bottom: 16px
+        }
+
+        .l-pane.active {
+            display: flex;
+            flex-direction: column
+        }
+
+        .l-search {
+            padding: 8px 10px;
+            position: sticky;
+            top: 0;
+            background: var(--panel);
+            z-index: 1;
+            border-bottom: 1px solid var(--border2)
+        }
+
+        .l-search input {
+            width: 100%;
+            background: var(--card2);
+            color: var(--text);
+            border: 1px solid var(--border2);
+            border-radius: var(--radius-sm);
+            padding: 6px 10px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            outline: none
+        }
+
+        .l-search input:focus {
+            border-color: var(--accent)
+        }
+
+        .l-sect {
+            font-family: var(--font-title);
+            font-size: 8px;
+            letter-spacing: 2px;
+            color: var(--subtext);
+            padding: 10px 12px 3px;
+            border-top: 1px solid var(--border2);
+            margin-top: 4px
+        }
+
+        .comp-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 12px;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            width: 100%;
+            border-left: 3px solid transparent;
+            transition: all .15s;
+            color: var(--text);
+        }
+
+        .comp-item:hover {
+            background: var(--card2);
+            border-left-color: var(--accent)
+        }
+
+        .comp-item.active {
+            background: var(--card);
+            border-left-color: var(--accent2);
+            color: var(--accent2)
+        }
+
+        .comp-item .cdot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            box-shadow: 0 0 4px currentColor
+        }
+
+        .comp-item .cname {
+            font-size: 12px;
+            font-weight: 700;
+            text-align: left
+        }
+
+        .comp-item .ccat {
+            font-size: 9px;
+            font-family: var(--font-mono);
+            color: var(--subtext);
+            margin-left: auto
+        }
+
+        .tpl-item {
+            padding: 7px 14px;
+            border: none;
+            background: transparent;
+            color: var(--subtext);
+            width: 100%;
+            text-align: left;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            cursor: pointer;
+            transition: all .15s;
+            border-left: 3px solid transparent
+        }
+
+        .tpl-item:hover {
+            background: var(--card2);
+            color: var(--accent);
+            border-left-color: var(--accent)
+        }
+
+        .mode-row {
+            display: flex;
+            gap: 6px;
+            padding: 6px 10px
+        }
+
+        .mode-btn2 {
+            flex: 1;
+            padding: 8px 4px;
+            border: 1px solid var(--border2);
+            border-radius: var(--radius-sm);
+            background: var(--card2);
+            color: var(--subtext);
+            font-family: var(--font-main);
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .15s;
+            text-align: center
+        }
+
+        .mode-btn2:hover,
+        .mode-btn2.active {
+            background: var(--select);
+            color: #fff;
+            border-color: var(--select)
+        }
+
+        .wire-swatches {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            padding: 6px 12px
+        }
+
+        .wswatch {
+            width: 22px;
+            height: 22px;
+            border-radius: 4px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all .15s
+        }
+
+        .wswatch:hover,
+        .wswatch.active {
+            border-color: #fff;
+            transform: scale(1.1)
+        }
+
+        .opt-check {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 12px;
+            color: var(--subtext);
+            font-size: 11px;
+            cursor: pointer
+        }
+
+        .opt-check input {
+            accent-color: var(--accent)
+        }
+
+        /* ═══════════════════════════ CANVAS AREA ═══════════════════════════ */
+        #canvas-wrap {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+            background: var(--bg)
+        }
+
+        #main-canvas {
+            display: block;
+            cursor: crosshair;
+            position: absolute;
+            inset: 0
+        }
+
+        #canvas-hud {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            display: flex;
+            gap: 8px;
+            z-index: 10;
+            pointer-events: none
+        }
+
+        .hud-pill {
+            background: rgba(8, 14, 26, .8);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 4px 10px;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--subtext)
+        }
+
+        .hud-pill span {
+            color: var(--accent)
+        }
+
+        #canvas-mode-badge {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(8, 14, 26, .85);
+            border: 1px solid var(--accent);
+            border-radius: 20px;
+            padding: 5px 16px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--accent);
+            z-index: 10;
+            pointer-events: none;
+            transition: all .3s;
+            letter-spacing: 1px;
+            box-shadow: 0 0 16px rgba(0, 212, 255, .2);
+        }
+
+        #canvas-mode-badge.wire {
+            border-color: var(--warn);
+            color: var(--warn);
+            box-shadow: 0 0 16px rgba(255, 193, 7, .2)
+        }
+
+        #canvas-mode-badge.place {
+            border-color: var(--accent2);
+            color: var(--accent2);
+            box-shadow: 0 0 16px rgba(0, 255, 136, .2)
+        }
+
+        #zoom-controls {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            z-index: 10
+        }
+
+        .zoom-btn {
+            width: 32px;
+            height: 32px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--text);
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all .15s
+        }
+
+        .zoom-btn:hover {
+            background: var(--btn);
+            color: var(--accent)
+        }
+
+        /* Mini-map */
+        #minimap {
+            position: absolute;
+            bottom: 10px;
+            right: 54px;
+            width: 120px;
+            height: 80px;
+            border: 1px solid var(--border);
+            background: rgba(4, 8, 15, .8);
+            border-radius: var(--radius-sm);
+            z-index: 10;
+            overflow: hidden;
+        }
+
+        #minimap canvas {
+            display: block
+        }
+
+        /* ═══════════════════════════ RIGHT PANEL ═══════════════════════════ */
+        #right {
+            width: 280px;
+            background: var(--panel);
+            border-left: 1px solid var(--border2);
+            overflow-y: auto;
+            overflow-x: hidden;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .r-sect {
+            font-family: var(--font-title);
+            font-size: 8px;
+            letter-spacing: 2px;
+            color: var(--subtext);
+            padding: 10px 12px 4px;
+            border-top: 1px solid var(--border2);
+            margin-top: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .r-sect-btn {
+            font-size: 10px;
+            color: var(--accent);
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-family: var(--font-mono)
+        }
+
+        .sim-btns {
+            display: flex;
+            gap: 6px;
+            padding: 6px 8px
+        }
+
+        .sim-btn {
+            flex: 1;
+            padding: 10px 6px;
+            border: none;
+            border-radius: var(--radius);
+            font-family: var(--font-title);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all .2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .sim-btn.run {
+            background: linear-gradient(135deg, #00c070, #00ff88);
+            color: #000;
+            box-shadow: 0 4px 16px rgba(0, 255, 136, .3)
+        }
+
+        .sim-btn.run:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(0, 255, 136, .4)
+        }
+
+        .sim-btn.stop {
+            background: linear-gradient(135deg, #c0102a, #ff3d5a);
+            color: #fff;
+            box-shadow: 0 4px 16px rgba(255, 61, 90, .3)
+        }
+
+        .sim-btn.stop:disabled {
+            opacity: .4;
+            cursor: default;
+            transform: none !important
+        }
+
+        .sim-btn:active {
+            transform: none !important
+        }
+
+        .meas-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            padding: 6px 8px
+        }
+
+        .meas-card {
+            background: var(--card2);
+            border: 1px solid var(--border2);
+            border-radius: var(--radius);
+            padding: 8px 10px;
+        }
+
+        .meas-card .key {
+            font-size: 9px;
+            font-family: var(--font-mono);
+            color: var(--subtext);
+            margin-bottom: 3px;
+            letter-spacing: .5px
+        }
+
+        .meas-card .val {
+            font-size: 14px;
+            font-weight: 700;
+            font-family: var(--font-mono);
+            color: var(--accent)
+        }
+
+        .meas-card.green .val {
+            color: var(--accent2)
+        }
+
+        .meas-card.amber .val {
+            color: var(--warn)
+        }
+
+        .meas-card.purple .val {
+            color: var(--purple)
+        }
+
+        .meas-card.red .val {
+            color: var(--danger)
+        }
+
+        .osc-wrap {
+            padding: 4px 8px
+        }
+
+        .osc-ctrl {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+            margin-bottom: 4px;
+            flex-wrap: wrap
+        }
+
+        .osc-ctrl select,
+        .osc-ctrl button {
+            background: var(--card2);
+            color: var(--text);
+            border: 1px solid var(--border2);
+            border-radius: var(--radius-sm);
+            padding: 4px 8px;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            cursor: pointer;
+            outline: none;
+            transition: all .15s;
+        }
+
+        .osc-ctrl button:hover {
+            border-color: var(--accent);
+            color: var(--accent)
+        }
+
+        #osc-canvas {
+            border: 1px solid var(--border2);
+            border-radius: var(--radius-sm);
+            display: block;
+            width: 100%
+        }
+
+        .valid-box {
+            margin: 4px 8px;
+            background: var(--card2);
+            border: 1px solid var(--border2);
+            border-radius: var(--radius);
+            padding: 8px 10px;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            line-height: 1.8;
+        }
+
+        .analysis-box {
+            margin: 4px 8px;
+            background: var(--card2);
+            border: 1px solid var(--border2);
+            border-radius: var(--radius);
+            padding: 8px 10px;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--accent);
+            line-height: 1.8;
+            white-space: pre;
+            overflow: auto;
+        }
+
+        .ai-box {
+            margin: 4px 8px;
+            background: var(--card2);
+            border: 1px solid var(--border2);
+            border-radius: var(--radius);
+            padding: 8px 10px;
+            font-size: 11px;
+            line-height: 1.8;
+            color: var(--text);
+        }
+
+        .prop-box {
+            margin: 4px 8px
+        }
+
+        .prop-title {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--accent);
+            padding: 0 2px 4px;
+            letter-spacing: .5px
+        }
+
+        .prop-row2 {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 3px 0
+        }
+
+        .prop-row2 label {
+            font-size: 10px;
+            font-family: var(--font-mono);
+            color: var(--subtext);
+            width: 86px;
+            flex-shrink: 0
+        }
+
+        .prop-row2 input,
+        .prop-row2 select {
+            flex: 1;
+            background: var(--card2);
+            color: var(--text);
+            border: 1px solid var(--border2);
+            border-radius: 4px;
+            padding: 4px 7px;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            outline: none;
+        }
+
+        .prop-row2 input:focus {
+            border-color: var(--accent)
+        }
+
+        .prop-row2 input[type=range] {
+            padding: 0;
+            accent-color: var(--accent)
+        }
+
+        /* Projects panel */
+        .proj-box {
+            margin: 4px 8px
+        }
+
+        .proj-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 10px;
+            background: var(--card2);
+            border: 1px solid var(--border2);
+            border-radius: var(--radius-sm);
+            margin-bottom: 4px;
+            cursor: pointer;
+            transition: all .15s;
+        }
+
+        .proj-item:hover {
+            border-color: var(--border);
+            background: var(--card)
+        }
+
+        .proj-item.selected {
+            border-color: var(--select);
+            background: rgba(16, 64, 160, .2)
+        }
+
+        .proj-item .pname {
+            font-size: 12px;
+            font-weight: 700;
+            font-family: var(--font-mono);
+            flex: 1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap
+        }
+
+        .proj-item .pinfo {
+            font-size: 9px;
+            color: var(--subtext);
+            white-space: nowrap
+        }
+
+        .proj-item .pdot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent2);
+            flex-shrink: 0
+        }
+
+        .proj-actions {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 8px
+        }
+
+        .proj-act {
+            flex: 1;
+            padding: 7px;
+            background: var(--card2);
+            border: 1px solid var(--border2);
+            border-radius: var(--radius-sm);
+            color: var(--text);
+            font-size: 12px;
+            cursor: pointer;
+            transition: all .15s;
+            text-align: center
+        }
+
+        .proj-act:hover {
+            background: var(--btn);
+            border-color: var(--border)
+        }
+
+        .proj-act.primary {
+            background: rgba(0, 212, 255, .1);
+            border-color: rgba(0, 212, 255, .3);
+            color: var(--accent)
+        }
+
+        .proj-act.danger {
+            background: rgba(255, 61, 90, .1);
+            border-color: rgba(255, 61, 90, .3);
+            color: var(--danger)
+        }
+
+        .empty-proj {
+            text-align: center;
+            padding: 20px;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--subtext)
+        }
+
+        /* ═══════════════════════════ STATUS BAR ═══════════════════════════ */
+        #statusbar {
+            height: 26px;
+            background: var(--panel);
+            border-top: 1px solid var(--border2);
+            display: flex;
+            align-items: center;
+            padding: 0 14px;
+            gap: 16px;
+            flex-shrink: 0;
+            font-family: var(--font-mono);
+            font-size: 10px;
+        }
+
+        #status-msg {
+            color: var(--accent2);
+            flex: 1
+        }
+
+        .status-tip {
+            color: var(--subtext)
+        }
+
+        #db-status {
+            color: var(--subtext);
+            display: flex;
+            align-items: center;
+            gap: 5px
+        }
+
+        #db-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent2);
+            animation: pulse 2s infinite
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: .4
+            }
+        }
+
+        /* ═══════════════════════════ MODALS ═══════════════════════════ */
+        .overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .7);
+            z-index: 500;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+        }
+
+        .overlay.open {
+            display: flex;
+            animation: fadeIn .15s ease
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0
+            }
+
+            to {
+                opacity: 1
+            }
+        }
+
+        .modal {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+            min-width: 360px;
+            max-width: 560px;
+            max-height: 88vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow), 0 0 0 1px var(--border2);
+            animation: modalIn .2s cubic-bezier(.34, 1.56, .64, 1);
+        }
+
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: scale(.94)
+            }
+
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        .modal h2 {
+            font-family: var(--font-title);
+            font-size: 14px;
+            color: var(--accent);
+            margin-bottom: 20px;
+            letter-spacing: 1px
+        }
+
+        .modal label {
+            display: block;
+            font-size: 10px;
+            font-family: var(--font-mono);
+            color: var(--subtext);
+            margin-bottom: 5px;
+            letter-spacing: .5px
+        }
+
+        .modal input,
+        .modal select,
+        .modal textarea {
+            width: 100%;
+            background: var(--card2);
+            color: var(--text);
+            border: 1px solid var(--border2);
+            border-radius: var(--radius-sm);
+            padding: 9px 11px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            outline: none;
+            margin-bottom: 12px;
+        }
+
+        .modal input:focus,
+        .modal select:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px rgba(0, 212, 255, .1)
+        }
+
+        .modal-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px
+        }
+
+        .modal-row label {
+            width: 110px;
+            font-size: 11px;
+            font-family: var(--font-mono);
+            color: var(--subtext);
+            flex-shrink: 0;
+            padding-top: 10px
+        }
+
+        .modal-row input,
+        .modal-row select {
+            flex: 1;
+            margin: 0
+        }
+
+        .modal-btns {
+            display: flex;
+            gap: 8px;
+            margin-top: 18px
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-family: var(--font-main);
+            font-size: 13px;
+            font-weight: 700;
+            transition: all .15s
+        }
+
+        .modal-btn.primary {
+            background: linear-gradient(135deg, var(--accent), var(--select));
+            color: #fff
+        }
+
+        .modal-btn.success {
+            background: linear-gradient(135deg, var(--accent2), #008850);
+            color: #000
+        }
+
+        .modal-btn.danger {
+            background: var(--danger);
+            color: #fff
+        }
+
+        .modal-btn.cancel {
+            background: var(--card2);
+            color: var(--text);
+            border: 1px solid var(--border)
+        }
+
+        .modal-btn:hover {
+            filter: brightness(1.1);
+            transform: translateY(-1px)
+        }
+
+        .modal-tabs {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 16px;
+            background: var(--card2);
+            padding: 4px;
+            border-radius: var(--radius-sm)
+        }
+
+        .modal-tab {
+            flex: 1;
+            padding: 7px;
+            border: none;
+            background: transparent;
+            color: var(--subtext);
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: var(--font-main);
+            font-size: 11px;
+            font-weight: 700;
+            transition: all .15s
+        }
+
+        .modal-tab.active {
+            background: var(--select);
+            color: #fff
+        }
+
+        .tab-pane {
+            display: none
+        }
+
+        .tab-pane.active {
+            display: block
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse
+        }
+
+        th {
+            background: var(--card2);
+            color: var(--accent);
+            padding: 8px 10px;
+            text-align: left;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            letter-spacing: .5px
+        }
+
+        td {
+            padding: 7px 10px;
+            border-bottom: 1px solid var(--border2);
+            font-family: var(--font-mono);
+            font-size: 11px
+        }
+
+        tr:last-child td {
+            border: none
+        }
+
+        .calc-result {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--accent2);
+            padding: 8px;
+            background: var(--card2);
+            border-radius: var(--radius-sm);
+            margin-top: 8px;
+            line-height: 1.8;
+            white-space: pre
+        }
+
+        /* ═══════════════════════════ CONTEXT MENU ═══════════════════════════ */
+        #ctx {
+            display: none;
+            position: fixed;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            z-index: 600;
+            padding: 5px 0;
+            min-width: 170px;
+            box-shadow: var(--shadow);
+        }
+
+        #ctx.open {
+            display: block;
+            animation: fadeIn .1s ease
+        }
+
+        .ctx-item {
+            list-style: none;
+            padding: 8px 16px;
+            cursor: pointer;
+            font-size: 12px;
+            font-family: var(--font-main);
+            font-weight: 600;
+            transition: background .1s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text)
+        }
+
+        .ctx-item:hover {
+            background: var(--card2);
+            color: var(--accent)
+        }
+
+        .ctx-item.danger:hover {
+            color: var(--danger)
+        }
+
+        .ctx-sep {
+            border: none;
+            border-top: 1px solid var(--border2);
+            margin: 4px 0
+        }
+
+        /* ═══════════════════════════ TOOLTIP ═══════════════════════════ */
+        #tip {
+            display: none;
+            position: fixed;
+            background: var(--card);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 8px 12px;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            max-width: 260px;
+            z-index: 700;
+            pointer-events: none;
+            line-height: 1.6;
+            box-shadow: var(--shadow);
+        }
+
+        /* ═══════════════════════════ TOAST ═══════════════════════════ */
+        #toast-wrap {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 900;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            pointer-events: none
+        }
+
+        .toast {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 10px 18px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            box-shadow: var(--shadow);
+            min-width: 200px;
+            text-align: center;
+            animation: toastIn .3s ease, toastOut .3s ease 2.7s forwards;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .toast.ok {
+            border-color: var(--accent2);
+            color: var(--accent2)
+        }
+
+        .toast.err {
+            border-color: var(--danger);
+            color: var(--danger)
+        }
+
+        .toast.info {
+            border-color: var(--accent);
+            color: var(--accent)
+        }
+
+        @keyframes toastIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px)
+            }
+
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        @keyframes toastOut {
+            to {
+                opacity: 0;
+                transform: translateY(-10px)
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ═══════════ AUTH SCREEN ═══════════ -->
+    <div id="auth-screen">
+        <div id="auth-grid"></div>
+        <div id="auth-card">
+            <div class="auth-logo">
+                <span class="icon">⚡</span>
+                <h1>ELECTRONICS LAB</h1>
+                <p>PROFESSIONAL CIRCUIT SIMULATOR</p>
+            </div>
+            <div class="auth-mode-tabs">
+                <button class="auth-tab active" onclick="setAuthMode('login',this)">LOGIN</button>
+                <button class="auth-tab" onclick="setAuthMode('register',this)">REGISTER</button>
+            </div>
+            <div class="auth-field"><label>USERNAME</label><input id="au" placeholder="Enter username…"
+                    autocomplete="off"></div>
+            <div class="auth-field"><label>PASSWORD</label><input id="ap" type="password" placeholder="Enter password…">
+            </div>
+            <div id="auth-msg" class="auth-msg"></div>
+            <button class="auth-submit" id="auth-submit-btn">LOGIN</button>
+            <div class="auth-users-badge" id="users-badge">Loading…</div>
+        </div>
+    </div>
+
+    <!-- ═══════════ MAIN APP ═══════════ -->
+    <div id="app" style="display:none;flex-direction:column;height:100vh;overflow:hidden">
+
+        <!-- TOP BAR -->
+        <div id="topbar">
+            <div class="topbar-logo">⚡ ELAB<span>ELECTRONICS LAB PRO v5.0</span></div>
+            <div class="topbar-sep"></div>
+            <div class="topbar-user">
+                <div class="avatar" id="user-avatar">?</div>
+                <span id="user-label">Guest</span>
+            </div>
+            <div class="topbar-sep"></div>
+            <button class="tb-btn" onclick="undo()" title="Ctrl+Z"><span class="icon">↩</span>Undo</button>
+            <button class="tb-btn" onclick="redo()" title="Ctrl+Y"><span class="icon">↪</span>Redo</button>
+            <div class="topbar-sep"></div>
+            <button class="tb-btn green" onclick="showSaveModal()" title="Ctrl+S"><span
+                    class="icon">💾</span>Save</button>
+            <button class="tb-btn accent" onclick="openBOM()"><span class="icon">📦</span>BOM</button>
+            <button class="tb-btn" onclick="openCalc()"><span class="icon">🧮</span>Calc</button>
+            <button class="tb-btn" onclick="openHelp()"><span class="icon">❓</span>Help</button>
+            <button class="tb-btn" onclick="resetWorkspace()"><span class="icon">⟳</span>Reset</button>
+            <div class="topbar-sep"></div>
+            <div class="theme-pill">
+                <button class="t-opt active" onclick="setTheme('',this)">DARK</button>
+                <button class="t-opt" onclick="setTheme('theme-light',this)">LIGHT</button>
+                <button class="t-opt" onclick="setTheme('theme-neon',this)">NEON</button>
+            </div>
+            <div class="topbar-sep"></div>
+            <button class="tb-btn danger" onclick="logout()"><span class="icon">⏻</span>Logout</button>
+        </div>
+
+        <!-- MAIN -->
+        <div id="main">
+
+            <!-- LEFT PANEL -->
+            <div id="left">
+                <div id="left-tabs">
+                    <button class="l-tab active" onclick="switchLTab('components',this)">COMPS</button>
+                    <button class="l-tab" onclick="switchLTab('templates',this)">TPLS</button>
+                    <button class="l-tab" onclick="switchLTab('tools',this)">TOOLS</button>
+                </div>
+                <!-- Components pane -->
+                <div class="l-pane active" id="lpane-components">
+                    <div class="l-search"><input id="comp-search" placeholder="🔍 Search…" oninput="filterComps()">
+                    </div>
+                    <div id="comp-list"></div>
+                </div>
+                <!-- Templates pane -->
+                <div class="l-pane" id="lpane-templates">
+                    <div style="padding:10px 0" id="tpl-list"></div>
+                </div>
+                <!-- Tools pane -->
+                <div class="l-pane" id="lpane-tools">
+                    <div class="l-sect">INTERACTION MODE</div>
+                    <div class="mode-row">
+                        <button class="mode-btn2 active" id="mode-place-btn" onclick="setMode('place')">▶ Place</button>
+                        <button class="mode-btn2" id="mode-wire-btn" onclick="setMode('wire')">〰 Wire</button>
+                    </div>
+                    <div class="l-sect">WIRE OPTIONS</div>
+                    <label class="opt-check"><input type="checkbox" id="ra-chk" checked
+                            onchange="rightAngle=this.checked"> Right-angle wires</label>
+                    <label class="opt-check"><input type="checkbox" id="as-chk" onchange="autoSim=this.checked">
+                        Auto-simulate on change</label>
+                    <label class="opt-check"><input type="checkbox" id="grid-chk" checked
+                            onchange="showGrid=this.checked;drawAll()"> Show grid</label>
+                    <label class="opt-check"><input type="checkbox" id="snap-chk" checked
+                            onchange="gridSnap=this.checked"> Snap to grid</label>
+                    <div class="l-sect">WIRE COLOR</div>
+                    <div class="wire-swatches" id="wire-swatches"></div>
+                    <div class="l-sect">CANVAS ZOOM</div>
+                    <div class="mode-row">
+                        <button class="mode-btn2" onclick="zoomBy(0.2)">🔍+</button>
+                        <button class="mode-btn2" onclick="zoomBy(-0.2)">🔍−</button>
+                        <button class="mode-btn2" onclick="resetZoom()">1:1</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CANVAS -->
+            <div id="canvas-wrap">
+                <canvas id="main-canvas"></canvas>
+                <div id="canvas-mode-badge">● PLACE MODE</div>
+                <div id="canvas-hud">
+                    <div class="hud-pill">Comps: <span id="hud-comps">0</span></div>
+                    <div class="hud-pill">Wires: <span id="hud-wires">0</span></div>
+                    <div class="hud-pill">Zoom: <span id="hud-zoom">100%</span></div>
+                </div>
+                <div id="zoom-controls">
+                    <button class="zoom-btn" onclick="zoomBy(0.25)" title="Zoom In">+</button>
+                    <button class="zoom-btn" onclick="resetZoom()" title="Reset">⊙</button>
+                    <button class="zoom-btn" onclick="zoomBy(-0.25)" title="Zoom Out">−</button>
+                </div>
+            </div>
+
+            <!-- RIGHT PANEL -->
+            <div id="right">
+                <div class="r-sect">⚡ SIMULATION</div>
+                <div class="sim-btns">
+                    <button class="sim-btn run" id="run-btn" onclick="simulate()">▶ RUN</button>
+                    <button class="sim-btn stop" id="stop-btn" onclick="stopSim()" disabled>⏹ STOP</button>
+                </div>
+
+                <div class="r-sect">📟 MEASUREMENTS</div>
+                <div class="meas-grid">
+                    <div class="meas-card">
+                        <div class="key">VOLTAGE</div>
+                        <div class="val" id="mv">—</div>
+                    </div>
+                    <div class="meas-card green">
+                        <div class="key">CURRENT</div>
+                        <div class="val" id="mi">—</div>
+                    </div>
+                    <div class="meas-card amber">
+                        <div class="key">POWER</div>
+                        <div class="val" id="mp">—</div>
+                    </div>
+                    <div class="meas-card purple">
+                        <div class="key">RC TAU</div>
+                        <div class="val" id="mrc">—</div>
+                    </div>
+                    <div class="meas-card red" style="grid-column:span 2">
+                        <div class="key">TOTAL RESISTANCE</div>
+                        <div class="val" id="mr" style="font-size:12px">—</div>
+                    </div>
+                </div>
+
+                <div class="r-sect">📈 OSCILLOSCOPE <button class="r-sect-btn" onclick="updateOsc()">⟳</button></div>
+                <div class="osc-wrap">
+                    <div class="osc-ctrl">
+                        <select id="osc-mode" onchange="updateOsc()">
+                            <option>DC</option>
+                            <option>AC Sine</option>
+                            <option>AC Square</option>
+                            <option>RC Charge</option>
+                        </select>
+                        <button onclick="ozOut()">−</button>
+                        <button id="oz-pause" onclick="togglePause()">⏸</button>
+                        <button onclick="ozIn()">+</button>
+                    </div>
+                    <canvas id="osc-canvas" width="260" height="120"></canvas>
+                </div>
+
+                <div class="r-sect">🔍 VALIDATION</div>
+                <div class="valid-box" id="valid-box">Ready to simulate…</div>
+
+                <div class="r-sect">📊 ANALYSIS</div>
+                <div class="analysis-box" id="analysis-box">No components</div>
+
+                <div class="r-sect">🧠 AI ASSIST</div>
+                <div class="ai-box" id="ai-box">💡 Start by placing a Battery.</div>
+
+                <div class="r-sect">⚙ PROPERTIES <span
+                        style="color:var(--subtext);font-size:9px;font-family:var(--font-mono)"
+                        id="prop-comp-label"></span></div>
+                <div class="prop-box" id="prop-box">
+                    <div style="font-family:var(--font-mono);font-size:10px;color:var(--subtext);padding:8px 0">Click a
+                        component to inspect</div>
+                </div>
+
+                <div class="r-sect">📁 SAVED CIRCUITS</div>
+                <div style="padding:0 8px 4px">
+                    <div class="proj-actions">
+                        <button class="proj-act primary" onclick="showSaveModal()">💾 Save</button>
+                        <button class="proj-act" onclick="loadSelectedCircuit()">📂 Load</button>
+                        <button class="proj-act" onclick="renameSelected()">✏</button>
+                        <button class="proj-act danger" onclick="deleteSelected()">🗑</button>
+                    </div>
+                    <div id="proj-list-wrap"></div>
+                </div>
+                <div style="height:20px"></div>
+            </div>
+        </div><!-- /main -->
+
+        <!-- STATUS BAR -->
+        <div id="statusbar">
+            <span id="status-msg">Ready</span>
+            <span class="status-tip">Space=Run · W=Wire · P=Place · Del=Delete · Ctrl+Z/Y=Undo/Redo · Ctrl+K=Calc ·
+                Ctrl+S=Save</span>
+            <div id="db-status">
+                <div id="db-dot"></div><span id="db-label">DB Ready</span>
+            </div>
+        </div>
+    </div><!-- /app -->
+
+    <!-- ═══════════ CONTEXT MENU ═══════════ -->
+    <ul id="ctx">
+        <li class="ctx-item" id="ctx-props" onclick="ctxProps()">⚙ Properties</li>
+        <li class="ctx-item" id="ctx-dupe" onclick="ctxDuplicate()">⧉ Duplicate</li>
+        <li class="ctx-sep"></li>
+        <li class="ctx-item" id="ctx-toggle" onclick="ctxToggle()" style="display:none">⟳ Toggle Switch</li>
+        <li class="ctx-sep" id="ctx-sep2" style="display:none"></li>
+        <li class="ctx-item danger" id="ctx-del" onclick="ctxDel()">🗑 Delete</li>
+    </ul>
+    <div id="tip"></div>
+    <div id="toast-wrap"></div>
+
+    <!-- ═══════════ MODALS ═══════════ -->
+    <!-- Props -->
+    <div class="overlay" id="modal-props">
+        <div class="modal">
+            <h2 id="mp-title">Properties</h2>
+            <div id="mp-fields"></div>
+            <div class="modal-btns">
+                <button class="modal-btn primary" onclick="saveProps()">💾 Apply</button>
+                <button class="modal-btn cancel" onclick="closeM('modal-props')">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Save -->
+    <div class="overlay" id="modal-save">
+        <div class="modal" style="min-width:380px">
+            <h2>💾 Save Circuit</h2>
+            <label>CIRCUIT NAME</label>
+            <input id="save-name" placeholder="My Circuit…">
+            <label>DESCRIPTION (optional)</label>
+            <textarea id="save-desc" rows="2" style="resize:none" placeholder="Brief description…"></textarea>
+            <div class="modal-btns">
+                <button class="modal-btn success" onclick="doSave()">💾 Save to Database</button>
+                <button class="modal-btn cancel" onclick="closeM('modal-save')">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOM -->
+    <div class="overlay" id="modal-bom">
+        <div class="modal" style="min-width:460px">
+            <h2>📦 Bill of Materials</h2>
+            <div id="bom-content"></div>
+            <div class="modal-btns">
+                <button class="modal-btn primary" onclick="exportCSV()">📥 Export CSV</button>
+                <button class="modal-btn cancel" onclick="closeM('modal-bom')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Calculator -->
+    <div class="overlay" id="modal-calc">
+        <div class="modal" style="min-width:420px">
+            <h2>🧮 Circuit Calculator</h2>
+            <div class="modal-tabs">
+                <button class="modal-tab active" onclick="switchCalcTab('ohm',this)">Ohm's Law</button>
+                <button class="modal-tab" onclick="switchCalcTab('sp',this)">Ser/Par</button>
+                <button class="modal-tab" onclick="switchCalcTab('vd',this)">V-Div</button>
+                <button class="modal-tab" onclick="switchCalcTab('rc',this)">RC</button>
+                <button class="modal-tab" onclick="switchCalcTab('led',this)">LED</button>
+            </div>
+            <div class="tab-pane active" id="ct-ohm">
+                <div class="modal-row"><label>Voltage (V)</label><input id="oh-v" placeholder="?"></div>
+                <div class="modal-row"><label>Current (A)</label><input id="oh-i" placeholder="?"></div>
+                <div class="modal-row"><label>Resistance (Ω)</label><input id="oh-r" placeholder="?"></div>
+                <div class="modal-row"><label>Power (W)</label><input id="oh-p" placeholder="?"></div>
+                <div class="modal-btns">
+                    <button class="modal-btn primary" onclick="calcOhm()">Calculate</button>
+                    <button class="modal-btn cancel"
+                        onclick="['oh-v','oh-i','oh-r','oh-p'].forEach(x=>{document.getElementById(x).value=''})">Clear</button>
+                </div>
+                <div class="calc-result" id="ohm-result" style="display:none"></div>
+                <p style="font-size:10px;color:var(--subtext);margin-top:8px;font-family:var(--font-mono)">Enter any 2
+                    known values</p>
+            </div>
+            <div class="tab-pane" id="ct-sp">
+                <label>Resistor values (comma-separated, Ω):</label>
+                <input id="sp-inp" value="100, 220, 470, 1000">
+                <button class="modal-btn primary" onclick="calcSP()" style="margin-bottom:8px">Calculate</button>
+                <div class="calc-result" id="sp-result"></div>
+            </div>
+            <div class="tab-pane" id="ct-vd">
+                <div class="modal-row"><label>Vin (V)</label><input id="vd-vin" placeholder="12"></div>
+                <div class="modal-row"><label>R1 (Ω)</label><input id="vd-r1" placeholder="10000"></div>
+                <div class="modal-row"><label>R2 (Ω)</label><input id="vd-r2" placeholder="4700"></div>
+                <div class="modal-row"><label>Vout (V)</label><input id="vd-vo" placeholder="result"></div>
+                <button class="modal-btn primary" onclick="calcVD()">Calculate</button>
+            </div>
+            <div class="tab-pane" id="ct-rc">
+                <div class="modal-row"><label>R (Ω)</label><input id="rc-r" placeholder="1000"></div>
+                <div class="modal-row"><label>C (µF)</label><input id="rc-c" placeholder="100"></div>
+                <div class="modal-row"><label>τ (ms)</label><input id="rc-t" placeholder="result" readonly></div>
+                <div class="modal-row"><label>f_c (Hz)</label><input id="rc-f" placeholder="result" readonly></div>
+                <div class="modal-row"><label>5τ (ms)</label><input id="rc-5" placeholder="result" readonly></div>
+                <button class="modal-btn primary" onclick="calcRC()">Calculate</button>
+            </div>
+            <div class="tab-pane" id="ct-led">
+                <div class="modal-row"><label>Supply V (V)</label><input id="led-vs" placeholder="5"></div>
+                <div class="modal-row"><label>LED Vf (V)</label><input id="led-vf" placeholder="2.0"></div>
+                <div class="modal-row"><label>LED I (mA)</label><input id="led-i" placeholder="20"></div>
+                <div class="modal-row"><label>Resistor (Ω)</label><input id="led-r" placeholder="result" readonly></div>
+                <button class="modal-btn primary" onclick="calcLED()">Calculate Resistor</button>
+                <div class="calc-result" id="led-result" style="display:none;margin-top:8px"></div>
+            </div>
+            <div class="modal-btns" style="margin-top:12px"><button class="modal-btn cancel"
+                    onclick="closeM('modal-calc')">Close</button></div>
+        </div>
+    </div>
+
+    <!-- Help -->
+    <div class="overlay" id="modal-help">
+        <div class="modal" style="min-width:480px">
+            <h2>❓ ELECTRONICS LAB PRO v5.0</h2>
+            <div style="font-family:var(--font-mono);font-size:10px;line-height:2;color:var(--text)">
+                <div style="color:var(--accent);font-size:11px;margin-bottom:4px">MOUSE CONTROLS</div>
+                <div>Left click canvas → Place component / connect pins</div>
+                <div>Right click component → Context menu</div>
+                <div>Drag component → Move (wires follow)</div>
+                <div>Scroll wheel → Zoom in/out</div>
+                <br>
+                <div style="color:var(--accent);font-size:11px;margin-bottom:4px">KEYBOARD SHORTCUTS</div>
+                <div>Space / Enter → Run Simulation</div>
+                <div>Ctrl+Q → Stop Simulation</div>
+                <div>W → Switch to Wire Mode</div>
+                <div>P → Switch to Place Mode</div>
+                <div>Delete/Backspace → Delete selected</div>
+                <div>Escape → Deselect / Cancel wire</div>
+                <div>Ctrl+Z / Ctrl+Y → Undo / Redo</div>
+                <div>Ctrl+S → Save circuit</div>
+                <div>Ctrl+K → Open Calculator</div>
+                <div>Ctrl+B → Open BOM</div>
+                <div>Ctrl+R → Reset workspace</div>
+                <br>
+                <div style="color:var(--accent);font-size:11px;margin-bottom:4px">STORAGE</div>
+                <div>✅ All data stored in IndexedDB (browser database)</div>
+                <div>✅ User accounts persist across sessions</div>
+                <div>✅ Circuit data includes components, wires, labels</div>
+                <div>✅ Auto-save every 30 seconds</div>
+                <div>✅ Unlimited circuits per user</div>
+            </div>
+            <div class="modal-btns"><button class="modal-btn cancel" onclick="closeM('modal-help')">Close</button></div>
+        </div>
+    </div>
+
+    <script>
+        'use strict';
+        // ═══════════════════════════════════════════════════════════════════════
+        // INDEXEDDB — PERSISTENT STORAGE ENGINE
+        // ═══════════════════════════════════════════════════════════════════════
+        const DB_NAME = 'ElabProDB', DB_VER = 3;
+        let db = null;
+
+        function initDB() {
+            return new Promise((resolve, reject) => {
+                const req = indexedDB.open(DB_NAME, DB_VER);
+                req.onupgradeneeded = e => {
+                    const d = e.target.result;
+                    if (!d.objectStoreNames.contains('users')) {
+                        const us = d.createObjectStore('users', { keyPath: 'username' });
+                        us.createIndex('username', 'username', { unique: true });
+                    }
+                    if (!d.objectStoreNames.contains('circuits')) {
+                        const cs = d.createObjectStore('circuits', { keyPath: 'id', autoIncrement: true });
+                        cs.createIndex('owner', 'owner', { unique: false });
+                        cs.createIndex('owner_name', ['owner', 'name'], { unique: true });
+                    }
+                    if (!d.objectStoreNames.contains('settings')) {
+                        d.createObjectStore('settings', { keyPath: 'key' });
+                    }
+                };
+                req.onsuccess = e => { db = e.target.result; resolve(db); };
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        function dbGet(store, key) {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(store, 'readonly');
+                const req = tx.objectStore(store).get(key);
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+        function dbPut(store, value) {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(store, 'readwrite');
+                const req = tx.objectStore(store).put(value);
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+        function dbDelete(store, key) {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(store, 'readwrite');
+                const req = tx.objectStore(store).delete(key);
+                req.onsuccess = () => resolve();
+                req.onerror = () => reject(req.error);
+            });
+        }
+        function dbGetAll(store) {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(store, 'readonly');
+                const req = tx.objectStore(store).getAll();
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+        function dbGetByIndex(store, index, value) {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(store, 'readonly');
+                const idx = tx.objectStore(store).index(index);
+                const req = idx.getAll(value);
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+        function dbGetSetting(key) { return dbGet('settings', key).then(r => r?.value); }
+        function dbSetSetting(key, value) { return dbPut('settings', { key, value }); }
+
+        // Hash password (SHA-like simple hash for client-side)
+        function hashPW(s) {
+            let h = 5381n;
+            for (let i = 0; i < s.length; i++) h = (h * 33n ^ BigInt(s.charCodeAt(i))) & 0xFFFFFFFFFFFFFFFFn;
+            return h.toString(16);
+        }
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // THEMES
+        // ═══════════════════════════════════════════════════════════════════════
+        let currentTheme = '';
+        function setTheme(cls, btn) {
+            document.body.className = cls;
+            currentTheme = cls;
+            document.querySelectorAll('.t-opt').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            wireColor = getCSS('--wire');
+            dbSetSetting('theme', cls);
+            drawAll();
+        }
+        function getCSS(v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // AUTH
+        // ═══════════════════════════════════════════════════════════════════════
+        let authMode = 'login', currentUser = null;
+
+        function setAuthMode(mode, btn) {
+            authMode = mode;
+            document.querySelectorAll('.auth-tab').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('auth-submit-btn').textContent = mode === 'login' ? 'LOGIN' : 'CREATE ACCOUNT';
+            setAuthMsg('', '');
+        }
+
+        async function updateUsersBadge() {
+            const all = await dbGetAll('users');
+            document.getElementById('users-badge').textContent = `${all.length} registered account${all.length === 1 ? '' : 's'}`;
+        }
+
+        async function doAuth() {
+            const u = document.getElementById('au').value.trim();
+            const p = document.getElementById('ap').value;
+            if (!u || !p) { setAuthMsg('Please fill in all fields', 'err'); return; }
+            if (u.length < 3) { setAuthMsg('Username must be at least 3 characters', 'err'); return; }
+            if (authMode === 'register' && p.length < 4) { setAuthMsg('Password must be at least 4 characters', 'err'); return; }
+
+            const btn = document.getElementById('auth-submit-btn');
+            btn.textContent = '…'; btn.disabled = true;
+            try {
+                const hash = hashPW(p);
+                if (authMode === 'login') {
+                    const user = await dbGet('users', u);
+                    if (!user || user.password !== hash) { setAuthMsg('❌ Invalid username or password', 'err'); return; }
+                    user.lastLogin = new Date().toISOString();
+                    await dbPut('users', user);
+                    await onLogin(user);
+                } else {
+                    const existing = await dbGet('users', u);
+                    if (existing) { setAuthMsg('Username already taken. Choose another.', 'err'); return; }
+                    const user = { username: u, password: hash, createdAt: new Date().toISOString(), lastLogin: new Date().toISOString(), circuitCount: 0 };
+                    await dbPut('users', user);
+                    setAuthMsg('✅ Account created! Logging you in…', 'ok');
+                    setTimeout(() => onLogin(user), 800);
+                }
+            } finally { btn.textContent = authMode === 'login' ? 'LOGIN' : 'CREATE ACCOUNT'; btn.disabled = false; }
+        }
+
+        function setAuthMsg(msg, type) {
+            const el = document.getElementById('auth-msg');
+            el.textContent = msg; el.className = 'auth-msg ' + type;
+        }
+
+        async function onLogin(user) {
+            currentUser = user.username;
+            document.getElementById('auth-screen').style.display = 'none';
+            const app = document.getElementById('app');
+            app.style.display = 'flex';
+            document.getElementById('user-label').textContent = user.username;
+            document.getElementById('user-avatar').textContent = user.username[0].toUpperCase();
+            dbSetSetting('lastUser', user.username);
+
+            const theme = await dbGetSetting('theme') || '';
+            const themeBtn = theme === 'theme-light' ? document.querySelectorAll('.t-opt')[1] :
+                theme === 'theme-neon' ? document.querySelectorAll('.t-opt')[2] :
+                    document.querySelectorAll('.t-opt')[0];
+            setTheme(theme, themeBtn);
+
+            initCanvas(); buildUI();
+            await refreshProjectList();
+            snapshot();
+            setDBStatus('✓ Connected', true);
+
+            // Try auto-restore
+            const autoSaved = await dbGetSetting('autosave_' + currentUser);
+            if (autoSaved && autoSaved.components?.length) {
+                const dt = new Date(autoSaved.savedAt).toLocaleTimeString();
+                if (confirm(`Restore auto-saved session from ${dt}?\n(${autoSaved.components.length} components, ${autoSaved.wires.length} wires)`)) {
+                    loadCircuitData(autoSaved);
+                    toast('Session restored', 'ok');
+                }
+            }
+            startAutoSave();
+            updateAll();
+        }
+
+        function logout() {
+            doAutoSave();
+            currentUser = null;
+            document.getElementById('app').style.display = 'none';
+            document.getElementById('auth-screen').style.display = 'flex';
+            document.getElementById('au').value = '';
+            document.getElementById('ap').value = '';
+            setAuthMsg('', '');
+            updateUsersBadge();
+            resetState();
+        }
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // COMPONENT DATABASE
+        // ═══════════════════════════════════════════════════════════════════════
+        const CMPDB = {
+            'Battery': { R: 0.1, V: 9, color: '#22c55e', cat: 'Source', tip: 'EMF source. Provides DC voltage. Internal resistance 0.1Ω.' },
+            'LED': { R: 2, V: 0, color: '#ef4444', cat: 'Output', tip: 'Light-Emitting Diode. Forward voltage ~2V. Always add a current-limiting resistor!' },
+            'Resistor': { R: 100, V: 0, color: '#eab308', cat: 'Passive', tip: 'Ohmic resistor. V=IR. Available from 0.1Ω to 10MΩ.' },
+            'Capacitor': { C: 100, V: 0, color: '#3b82f6', cat: 'Passive', tip: 'Stores charge. Q=CV. τ=RC. Blocks DC, passes AC.' },
+            'Inductor': { L: 10, V: 0, color: '#a855f7', cat: 'Passive', tip: 'Stores magnetic energy. V=L·dI/dt. Passes DC, opposes AC.' },
+            'Switch': { R: 0.01, st: 'closed', color: '#8b5cf6', cat: 'Control', tip: 'SPST switch. Toggle with right-click. Closed=0.01Ω, Open=∞.' },
+            'Diode': { R: 1, Vf: 0.7, color: '#ec4899', cat: 'Passive', tip: 'P-N junction diode. Forward voltage 0.7V (silicon). Unidirectional current.' },
+            'Zener Diode': { R: 1, Vz: 5.1, color: '#f43f5e', cat: 'Passive', tip: 'Voltage regulator. Conducts in reverse at Vz breakdown voltage.' },
+            'Transistor': { type: 'NPN', β: 100, color: '#06b6d4', cat: 'Active', tip: 'NPN BJT. Ic=β×Ib. Used as amplifier or digital switch.' },
+            'Op-Amp': { G: 100000, Vcc: 15, color: '#0ea5e9', cat: 'Active', tip: 'Ideal op-amp. Very high input impedance, low output impedance.' },
+            'Potentiometer': { R: 10000, W: 0.5, color: '#f97316', cat: 'Control', tip: 'Variable resistor. Wiper (0–1) sets the tap fraction.' },
+            'LDR': { R: 1000, lux: 500, color: '#84cc16', cat: 'Sensor', tip: 'Light-Dependent Resistor. Resistance decreases with light intensity.' },
+            'Buzzer': { R: 8, freq: 2000, color: '#f59e0b', cat: 'Output', tip: 'Piezo buzzer. Beeps at set frequency when current flows.' },
+            'Thermistor': { R: 10000, T: 25, color: '#fb923c', cat: 'Sensor', tip: 'NTC Thermistor. Resistance decreases as temperature increases. B=3950.' },
+            'PhotoDiode': { R: 10000, lux: 100, color: '#fbbf24', cat: 'Sensor', tip: 'Photodiode. Generates current proportional to light intensity.' },
+            'Ground': { R: 0, V: 0, color: '#64748b', cat: 'Source', tip: 'Circuit ground. Reference 0V potential. All grounds are connected.' },
+            'Voltmeter': { R: 1e6, rd: 0, color: '#14b8a6', cat: 'Meter', tip: 'Ideal voltmeter. Very high input impedance (1MΩ). Measures voltage.' },
+            'Ammeter': { R: 0.01, rd: 0, color: '#fb923c', cat: 'Meter', tip: 'Ideal ammeter. Very low resistance (0.01Ω). Measures current.' },
+            'Breadboard': { rows: 30, cols: 10, color: '#c8a96e', cat: 'Board', tip: 'Prototype breadboard. Rows a–e and f–j internally connected per row.' },
+            'Arduino Uno': { V: 5, pins: 14, color: '#00878a', cat: 'Board', tip: 'Arduino Uno: ATmega328P, 5V, 16MHz, 14 digital I/O, 6 analog inputs.' },
+        };
+
+        const TEMPLATES = {
+            '🔋 LED Circuit': [['Battery', 80, 160], ['Resistor', 210, 160], ['LED', 330, 160], ['Ground', 430, 200]],
+            '📉 Voltage Divider': [['Battery', 80, 150], ['Resistor', 210, 100], ['Resistor', 210, 230], ['Ground', 210, 360]],
+            '⏱ RC Timer': [['Battery', 80, 160], ['Switch', 210, 160], ['Resistor', 330, 160], ['Capacitor', 460, 160]],
+            '🔌 Transistor Switch': [['Battery', 80, 110], ['Resistor', 210, 110], ['Transistor', 330, 110], ['LED', 450, 110]],
+            '🛡 Zener Regulator': [['Battery', 80, 160], ['Resistor', 210, 160], ['Zener Diode', 330, 160], ['Ground', 330, 280]],
+            '🤖 Arduino LED': [['Arduino Uno', 80, 120], ['Resistor', 300, 160], ['LED', 420, 160], ['Ground', 510, 200]],
+            '🔬 Breadboard Lab': [['Breadboard', 100, 100], ['Battery', 480, 120], ['Resistor', 480, 220], ['LED', 480, 320]],
+            '🌡 Thermistor Div': [['Battery', 80, 160], ['Resistor', 210, 160], ['Thermistor', 330, 160], ['Voltmeter', 450, 120]],
+        };
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // CIRCUIT STATE
+        // ═══════════════════════════════════════════════════════════════════════
+        // ═══════════════════════════════════════════════════════════════════════
+        // 🔊 BUZZER AUDIO ENGINE
+        // ═══════════════════════════════════════════════════════════════════════
+        let audioCtx = null;
+        let buzzerOsc = null;
+        let buzzerGain = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                try {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                } catch (e) { console.warn('Web Audio not available:', e); }
+            }
+        }
+
+        function startBuzzer(freq = 2000, volume = 0.3) {
+            if (buzzerOsc) return; // already running
+            initAudio();
+            if (!audioCtx) return;
+            try {
+                buzzerOsc = audioCtx.createOscillator();
+                buzzerGain = audioCtx.createGain();
+                buzzerOsc.type = 'square';
+                buzzerOsc.frequency.setValueAtTime(Math.max(50, Math.min(freq, 20000)), audioCtx.currentTime);
+                buzzerGain.gain.setValueAtTime(Math.max(0, Math.min(volume, 1)), audioCtx.currentTime);
+                buzzerOsc.connect(buzzerGain);
+                buzzerGain.connect(audioCtx.destination);
+                buzzerOsc.start();
+            } catch (e) { buzzerOsc = null; buzzerGain = null; }
+        }
+
+        function stopBuzzer() {
+            if (buzzerOsc) {
+                try { buzzerOsc.stop(); } catch (e) { }
+                try { buzzerOsc.disconnect(); } catch (e) { }
+                try { buzzerGain.disconnect(); } catch (e) { }
+                buzzerOsc = null;
+                buzzerGain = null;
+            }
+        }
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // CIRCUIT STATE
+        // ═══════════════════════════════════════════════════════════════════════
+        let components = [], wires = [], history = [], histIdx = -1;
+        let mode = 'place', selType = null, selComp = null, ctxComp = null;
+        let wireStart = null, wireColor = '#00d4ff';
+        let simRunning = false, oscPaused = false, oscZoom = 1;
+        let flowAF = null;
+        let rightAngle = true, autoSim = false, showGrid = true, gridSnap = true;
+        let cCounter = {};
+        let zoom = 1, panX = 0, panY = 0;
+        let dragComp = null, dragOX = 0, dragOY = 0, dragMoved = false, dragStartX = 0, dragStartY = 0;
+        let autoSaveTimer = null;
+
+        const GRID = 30, PTOL = 22;
+
+        function resetState() {
+            components = []; wires = []; history = []; histIdx = -1;
+            mode = 'place'; selType = null; selComp = null; wireStart = null;
+            simRunning = false; cCounter = {}; zoom = 1; panX = 0; panY = 0;
+            stopBuzzer();
+        }
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // CANVAS
+        // ═══════════════════════════════════════════════════════════════════════
+        let canvas, ctx;
+        function initCanvas() {
+            canvas = document.getElementById('main-canvas');
+            ctx = canvas.getContext('2d');
+            resizeCanvas();
+            window.addEventListener('resize', () => { resizeCanvas(); drawAll(); });
+            canvas.addEventListener('mousedown', onMD);
+            canvas.addEventListener('mousemove', onMM);
+            canvas.addEventListener('mouseup', onMU);
+            canvas.addEventListener('contextmenu', onRC);
+            canvas.addEventListener('wheel', onWheel, { passive: false });
+        }
+        function resizeCanvas() {
+            const w = document.getElementById('canvas-wrap');
+            canvas.width = w.clientWidth; canvas.height = w.clientHeight;
+        }
+        function snap(v) { return gridSnap ? Math.round(v / GRID) * GRID : v; }
+        function toWorld(sx, sy) { return { x: (sx - panX) / zoom, y: (sy - sy ? sy - panY : sy - panY) / zoom }; }
+        // Proper transform helper
+        function screenToWorld(sx, sy) { return { x: (sx - panX) / zoom, y: (sy - panY) / zoom }; }
+        function worldToScreen(wx, wy) { return { x: wx * zoom + panX, y: wy * zoom + panY }; }
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // DRAWING ENGINE
+        // ═══════════════════════════════════════════════════════════════════════
+        function drawAll() {
+            if (!ctx) return;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.save();
+            ctx.translate(panX, panY); ctx.scale(zoom, zoom);
+            if (showGrid) drawGrid2();
+            wires.forEach(w => drawWire(w));
+            if (wireStart) drawWirePreview();
+            components.forEach(c => drawComp(c));
+            ctx.restore();
+            updateHUD();
+            updateMiniMap();
+        }
+
+        function drawGrid2() {
+            const gc = getCSS('--grid') || '#0f1929';
+            const invZ = 1 / zoom;
+            const lx = -panX * invZ, ly = -panY * invZ;
+            const rx = lx + canvas.width * invZ, ry = ly + canvas.height * invZ;
+            ctx.strokeStyle = gc; ctx.lineWidth = 0.5 / zoom;
+            const step = GRID;
+            for (let x = Math.floor(lx / step) * step; x <= rx; x += step) {
+                ctx.beginPath(); ctx.moveTo(x, ly); ctx.lineTo(x, ry); ctx.stroke();
+            }
+            for (let y = Math.floor(ly / step) * step; y <= ry; y += step) {
+                ctx.beginPath(); ctx.moveTo(lx, y); ctx.lineTo(rx, y); ctx.stroke();
+            }
+        }
+
+        function drawWire(w) {
+            ctx.save();
+            ctx.strokeStyle = w.color || wireColor;
+            ctx.lineWidth = (w.highlighted ? 4 : 2.5) / zoom;
+            ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+            if (w.color && w.color !== wireColor && w.highlighted) {
+                ctx.shadowColor = w.color; ctx.shadowBlur = 8 / zoom;
+            }
+            ctx.beginPath();
+            if (rightAngle) { ctx.moveTo(w.x1, w.y1); ctx.lineTo(w.x1, w.y2); ctx.lineTo(w.x2, w.y2); }
+            else { ctx.moveTo(w.x1, w.y1); ctx.bezierCurveTo(w.x1, (w.y1 + w.y2) / 2, w.x2, (w.y1 + w.y2) / 2, w.x2, w.y2); }
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        function drawWirePreview() {
+            if (!wireStart || !lastMouse) return;
+            const { x, y } = lastMouse;
+            ctx.save();
+            ctx.strokeStyle = wireColor; ctx.lineWidth = 2 / zoom; ctx.setLineDash([6 / zoom, 4 / zoom]);
+            ctx.globalAlpha = 0.6;
+            ctx.beginPath();
+            if (rightAngle) { ctx.moveTo(wireStart.px, wireStart.py); ctx.lineTo(wireStart.px, y); ctx.lineTo(x, y); }
+            else { ctx.moveTo(wireStart.px, wireStart.py); ctx.lineTo(x, y); }
+            ctx.stroke(); ctx.restore();
+        }
+
+        let lastMouse = null;
+
+        // ── COMPONENT RENDERER ──────────────────────────────────────────────
+        function drawComp(c) {
+            const x = c.x, y = c.y, sel = (c === selComp);
+            ctx.save();
+            if (sel) { ctx.shadowColor = '#fff'; ctx.shadowBlur = 14 / zoom; }
+            else if (c.glow) { ctx.shadowColor = c.glow; ctx.shadowBlur = 10 / zoom; }
+
+            const col = c.color || CMPDB[c.type]?.color || '#888';
+            const lw = 2 / zoom;
+
+            switch (c.type) {
+                case 'Battery': {
+                    rRect(x, y, 70, 30, 5, col, '#6ee7b7', lw);
+                    label(x + 35, y + 13, 'BAT', '#fff', `bold ${10 / zoom}px Orbitron`);
+                    label(x + 35, y + 46, c.p.V + 'V', '#6ee7b7', `${9 / zoom}px Share Tech Mono`);
+                    pins(x, y, [[0, 15], [70, 15]], sel); break;
+                }
+                case 'LED': {
+                    let ledOn = c.isOn || c.lit;
+                    let brightness = c.brightness !== undefined ? c.brightness : 1;
+
+                    if (ledOn) {
+                        ctx.save();
+                        ctx.fillStyle = `rgba(255, 255, 100, ${brightness})`;
+                        ctx.shadowColor = "#ffff66";
+                        ctx.shadowBlur = 20;
+                        rCirc(x + 17, y + 17, 17, `rgba(255, 255, 100, ${brightness})`, '#facc15', lw);
+                        ctx.restore();
+                    } else {
+                        rCirc(x + 17, y + 17, 17, col, '#fca5a5', lw);
+                    }
+
+                    label(x + 17, y + 21, 'LED', ledOn ? '#1a1a2e' : '#fff', `bold ${9 / zoom}px Rajdhani`);
+                    if (ledOn) { ctx.save(); ctx.globalAlpha = .25 * brightness; rCirc(x + 17, y + 17, 26, '#fef08a', 'transparent', 0); ctx.restore(); }
+                    pins(x, y, [[0, 17], [34, 17]], sel); break;
+                }
+                case 'Resistor': {
+                    rRect(x, y, 60, 24, 4, col, '#fde68a', lw);
+                    label(x + 30, y + 16, 'RES', '#1a1a2e', `bold ${9 / zoom}px Exo 2`);
+                    label(x + 30, y + 38, c.p.R + 'Ω', '#fde68a', `${8 / zoom}px Share Tech Mono`);
+                    pins(x, y, [[0, 12], [60, 12]], sel); break;
+                }
+                case 'Capacitor': {
+                    rRect(x, y, 40, 40, 4, col, '#93c5fd', lw);
+                    ctx.strokeStyle = '#fff'; ctx.lineWidth = 3 / zoom; ctx.lineCap = 'round';
+                    line(x + 13, y + 8, x + 13, y + 32); line(x + 27, y + 8, x + 27, y + 32);
+                    label(x + 20, y + 54, c.p.C + 'µF', '#93c5fd', `${8 / zoom}px Share Tech Mono`);
+                    pins(x, y, [[0, 20], [40, 20]], sel); break;
+                }
+                case 'Inductor': {
+                    rRect(x, y, 58, 24, 4, col, '#d8b4fe', lw);
+                    ctx.strokeStyle = '#d8b4fe'; ctx.lineWidth = 2 / zoom;
+                    for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.arc(x + 10 + i * 12, y + 12, 5.5 / zoom * zoom, Math.PI, 0); ctx.stroke(); }
+                    label(x + 29, y + 38, c.p.L + 'mH', '#d8b4fe', `${8 / zoom}px Share Tech Mono`);
+                    pins(x, y, [[0, 12], [58, 12]], sel); break;
+                }
+                case 'Switch': {
+                    rRect(x, y, 44, 26, 4, col, '#c4b5fd', lw);
+                    ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.5 / zoom; ctx.lineCap = 'round';
+                    if (c.p.st === 'closed') line(x + 6, y + 13, x + 38, y + 13);
+                    else { ctx.beginPath(); ctx.moveTo(x + 6, y + 18); ctx.lineTo(x + 28, y + 6); ctx.stroke(); }
+                    label(x + 22, y + 40, c.p.st === 'closed' ? 'ON' : 'OFF', c.p.st === 'closed' ? '#22c55e' : '#ef4444', `bold ${9 / zoom}px Exo 2`);
+                    pins(x, y, [[0, 13], [44, 13]], sel); break;
+                }
+                case 'Diode': {
+                    ctx.fillStyle = col; ctx.strokeStyle = '#fbcfe8'; ctx.lineWidth = lw;
+                    ctx.beginPath(); ctx.moveTo(x + 8, y); ctx.lineTo(x + 32, y + 15); ctx.lineTo(x + 8, y + 30); ctx.closePath(); ctx.fill(); ctx.stroke();
+                    ctx.strokeStyle = '#fbcfe8'; line(x + 32, y + 1, x + 32, y + 29);
+                    pins(x, y, [[0, 15], [38, 15]], sel); break;
+                }
+                case 'Zener Diode': {
+                    ctx.fillStyle = col; ctx.strokeStyle = '#fda4af'; ctx.lineWidth = lw;
+                    ctx.beginPath(); ctx.moveTo(x + 8, y); ctx.lineTo(x + 32, y + 15); ctx.lineTo(x + 8, y + 30); ctx.closePath(); ctx.fill(); ctx.stroke();
+                    ctx.strokeStyle = '#fda4af';
+                    line(x + 32, y + 2, x + 32, y + 28); line(x + 32, y + 2, x + 38, y + 2); line(x + 32, y + 28, x + 26, y + 28);
+                    label(x + 20, y + 44, 'Vz=' + c.p.Vz + 'V', '#fda4af', `${8 / zoom}px Share Tech Mono`);
+                    pins(x, y, [[0, 15], [40, 15]], sel); break;
+                }
+                case 'Transistor': {
+                    rRect(x, y, 40, 46, 4, col, '#67e8f9', lw);
+                    label(x + 20, y + 25, 'NPN', '#fff', `bold ${9 / zoom}px Exo 2`);
+                    pins(x, y, [[0, 10], [40, 6], [40, 34]], sel); break;
+                }
+                case 'Op-Amp': {
+                    ctx.fillStyle = col; ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = lw;
+                    ctx.beginPath(); ctx.moveTo(x, y + 6); ctx.lineTo(x + 54, y); ctx.lineTo(x + 54, y + 44); ctx.lineTo(x, y + 38); ctx.closePath(); ctx.fill(); ctx.stroke();
+                    label(x + 28, y + 28, '▷', '#fff', `${20 / zoom}px Exo 2`);
+                    pins(x, y, [[0, 14], [0, 30], [54, 23]], sel); break;
+                }
+                case 'Potentiometer': {
+                    rRect(x, y, 56, 30, 4, col, '#fed7aa', lw);
+                    const wp = 8 + Math.floor(parseFloat(c.p.W) * 40);
+                    ctx.strokeStyle = '#fed7aa'; ctx.lineWidth = lw; line(x + wp, y + 30, x + wp, y + 46);
+                    label(x + 28, y + 19, 'POT', '#1a1a2e', `bold ${9 / zoom}px Exo 2`);
+                    label(x + 28, y + 60, Math.round(parseFloat(c.p.R) * parseFloat(c.p.W)) + 'Ω', '#fed7aa', `${8 / zoom}px Share Tech Mono`);
+                    pins(x, y, [[0, 15], [56, 15], [28, 46]], sel); break;
+                }
+                case 'LDR': case 'PhotoDiode': {
+                    rCirc(x + 19, y + 19, 19, col, '#bef264', lw);
+                    label(x + 19, y + 23, c.type === 'LDR' ? 'LDR' : 'PD', '#1a1a2e', `bold ${9 / zoom}px Exo 2`);
+                    label(x + 19, y + 52, (c.p.lux || 100) + 'lux', '#bef264', `${8 / zoom}px Share Tech Mono`);
+                    pins(x, y, [[0, 19], [38, 19]], sel); break;
+                }
+                case 'Thermistor': {
+                    rRect(x, y, 48, 24, 12, col, '#fb923c', lw);
+                    label(x + 24, y + 16, 'NTC', '#fff', `bold ${9 / zoom}px Exo 2`);
+                    label(x + 24, y + 38, (c.p.T || 25) + '°C', '#fb923c', `${8 / zoom}px Share Tech Mono`);
+                    pins(x, y, [[0, 12], [48, 12]], sel); break;
+                }
+                case 'Buzzer': {
+                    rCirc(x + 20, y + 20, 20, c.buzzing ? '#fbbf24' : col, '#fcd34d', lw);
+                    label(x + 20, y + 16, '♪', '#1a1a2e', `${14 / zoom}px sans-serif`);
+                    label(x + 20, y + 30, 'BUZ', '#1a1a2e', `bold ${8 / zoom}px Exo 2`);
+                    pins(x, y, [[0, 20], [40, 20]], sel); break;
+                }
+                case 'Ground': {
+                    ctx.strokeStyle = col; ctx.lineWidth = 3 / zoom; ctx.lineCap = 'round';
+                    line(x + 20, y, x + 20, y + 20); line(x + 8, y + 20, x + 32, y + 20);
+                    line(x + 12, y + 26, x + 28, y + 26); line(x + 16, y + 32, x + 24, y + 32);
+                    pins(x, y, [[20, 0]], sel); break;
+                }
+                case 'Voltmeter': {
+                    rCirc(x + 21, y + 21, 21, col, '#5eead4', lw);
+                    label(x + 21, y + 27, 'V', '#fff', `bold ${18 / zoom}px Exo 2`);
+                    pins(x, y, [[0, 21], [42, 21]], sel); break;
+                }
+                case 'Ammeter': {
+                    rCirc(x + 21, y + 21, 21, col, '#fdba74', lw);
+                    label(x + 21, y + 27, 'A', '#fff', `bold ${18 / zoom}px Exo 2`);
+                    pins(x, y, [[0, 21], [42, 21]], sel); break;
+                }
+                case 'Breadboard': {
+                    rRect(x, y, 280, 200, 6, '#c8a96e', '#8b6914', 3 / zoom);
+                    rRect(x + 10, y + 94, 260, 12, 3, '#a08040', '#6b5010', 1 / zoom);
+                    label(x + 140, y + 103, 'BREADBOARD', '#3a2800', `bold ${9 / zoom}px Share Tech Mono`);
+                    for (let r = 0; r < 8; r++) for (let c2 = 0; c2 < 5; c2++) {
+                        rCirc(x + 18 + c2 * 18, y + 18 + r * 14, 3, '#5a3800', '#3a1800', 1 / zoom);
+                        rCirc(x + 18 + c2 * 18, y + 115 + r * 14, 3, '#5a3800', '#3a1800', 1 / zoom);
+                    }
+                    rRect(x + 252, y + 10, 16, 84, 3, '#cc2222', '', 0); rRect(x + 252, y + 106, 16, 84, 3, '#1144cc', '', 0);
+                    pins(x, y, [[0, 100], [280, 100], [140, 0], [140, 200]], sel); break;
+                }
+                case 'Arduino Uno': {
+                    rRect(x, y, 190, 140, 6, '#00878a', '#005f60', 3 / zoom);
+                    rRect(x, y + 50, 14, 30, 2, '#888', '#555', 1 / zoom);
+                    rCirc(x + 24, y + 65, 7, '#333', '#000', 1 / zoom);
+                    rRect(x + 60, y + 50, 70, 40, 3, '#222', '#000', 2 / zoom);
+                    label(x + 95, y + 73, 'ATmega328P', '#aaffaa', `bold ${6 / zoom}px Share Tech Mono`);
+                    label(x + 95, y + 20, 'ARDUINO UNO', '#fff', `bold ${9 / zoom}px Orbitron`);
+                    label(x + 95, y + 33, '5V · 14 I/O · 6 AI', '#aaffaa', `${7 / zoom}px Share Tech Mono`);
+                    for (let i = 0; i < 8; i++) { rRect(x + 40 + i * 16 - 3, y - 8, 6, 12, 1, '#c0c0c0', '#888', 1 / zoom); }
+                    rRect(x + 174, y + 20, 8, 14, 2, '#cc2222', '', 0); rRect(x + 174, y + 40, 8, 14, 2, '#333', '', 0);
+                    pins(x, y, [[0, 70], [190, 20], [190, 47], [95, 0], [95, 140]], sel); break;
+                }
+                default: {
+                    rRect(x, y, 56, 30, 4, col, '#888', lw);
+                    label(x + 28, y + 19, (c.type || '?').substring(0, 4), '#fff', `bold ${9 / zoom}px Exo 2`);
+                    pins(x, y, [[0, 15], [56, 15]], sel);
+                }
+            }
+
+            // Component label
+            ctx.fillStyle = getCSS('--subtext') || '#4a6080'; ctx.textAlign = 'left';
+            ctx.font = `bold ${8 / zoom}px Share Tech Mono`;
+            ctx.fillText(c.label || '', x, y - 6);
+
+            // Live voltage overlay
+            if (c.liveV !== undefined) {
+                ctx.fillStyle = '#a5f3fc'; ctx.font = `${7 / zoom}px Share Tech Mono`;
+                ctx.fillText(c.liveV, x, y - 16);
+            }
+            ctx.restore();
+        }
+
+        // Drawing helpers
+        function rRect(x, y, w, h, r, fill, stroke, lw = 2) {
+            ctx.beginPath(); ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.arcTo(x + w, y, x + w, y + r, r);
+            ctx.lineTo(x + w, y + h - r); ctx.arcTo(x + w, y + h, x + w - r, y + h, r); ctx.lineTo(x + r, y + h);
+            ctx.arcTo(x, y + h, x, y + h - r, r); ctx.lineTo(x, y + r); ctx.arcTo(x, y, x + r, y, r); ctx.closePath();
+            if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+            if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+        }
+        function rCirc(cx, cy, r, fill, stroke, lw = 2) {
+            ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
+            if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+            if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+        }
+        function line(x1, y1, x2, y2) { ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); }
+        function label(x, y, txt, col, font, align = 'center') {
+            ctx.fillStyle = col; ctx.font = font; ctx.textAlign = align; ctx.textBaseline = 'middle'; ctx.fillText(txt, x, y); ctx.textBaseline = 'alphabetic';
+        }
+        function pins(ox, oy, ps, sel) {
+            const ac = getCSS('--accent') || '#00d4ff';
+            ps.forEach(([dx, dy]) => {
+                rCirc(ox + dx, oy + dy, 5 / zoom, '#fff', sel ? '#fff' : ac, 1.5 / zoom);
+            });
+        }
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // COMPONENT GEOMETRY
+        // ═══════════════════════════════════════════════════════════════════════
+        function compPins(c) {
+            const x = c.x, y = c.y;
+            const m = {
+                'Battery': [[x, y + 15], [x + 70, y + 15]],
+                'LED': [[x, y + 17], [x + 34, y + 17]],
+                'Resistor': [[x, y + 12], [x + 60, y + 12]],
+                'Capacitor': [[x, y + 20], [x + 40, y + 20]],
+                'Inductor': [[x, y + 12], [x + 58, y + 12]],
+                'Switch': [[x, y + 13], [x + 44, y + 13]],
+                'Diode': [[x, y + 15], [x + 38, y + 15]],
+                'Zener Diode': [[x, y + 15], [x + 40, y + 15]],
+                'Transistor': [[x, y + 10], [x + 40, y + 6], [x + 40, y + 34]],
+                'Op-Amp': [[x, y + 14], [x, y + 30], [x + 54, y + 23]],
+                'Potentiometer': [[x, y + 15], [x + 56, y + 15], [x + 28, y + 46]],
+                'LDR': [[x, y + 19], [x + 38, y + 19]],
+                'PhotoDiode': [[x, y + 19], [x + 38, y + 19]],
+                'Thermistor': [[x, y + 12], [x + 48, y + 12]],
+                'Buzzer': [[x, y + 20], [x + 40, y + 20]],
+                'Ground': [[x + 20, y]],
+                'Voltmeter': [[x, y + 21], [x + 42, y + 21]],
+                'Ammeter': [[x, y + 21], [x + 42, y + 21]],
+                'Breadboard': [[x, y + 100], [x + 280, y + 100], [x + 140, y], [x + 140, y + 200]],
+                'Arduino Uno': [[x, y + 70], [x + 190, y + 20], [x + 190, y + 47], [x + 95, y], [x + 95, y + 140]],
+            };
+            return m[c.type] || [[x, y + 15], [x + 56, y + 15]];
+        }
+        function compBBox(c) {
+            const sizes = { Battery: [70, 30], LED: [34, 34], Resistor: [60, 24], Capacitor: [40, 40], Inductor: [58, 24], Switch: [44, 26], Diode: [38, 30], 'Zener Diode': [40, 30], Transistor: [40, 46], 'Op-Amp': [54, 44], Potentiometer: [56, 30], LDR: [38, 38], PhotoDiode: [38, 38], Thermistor: [48, 24], Buzzer: [40, 40], Ground: [40, 36], Voltmeter: [42, 42], Ammeter: [42, 42], Breadboard: [280, 200], 'Arduino Uno': [190, 140] };
+            const [w, h] = sizes[c.type] || [56, 30];
+            return { x: c.x, y: c.y, w, h };
+        }
+        function hitTest(wx, wy) {
+            for (let i = components.length - 1; i >= 0; i--) {
+                const c = components[i], b = compBBox(c);
+                if (wx >= b.x - 8 && wx <= b.x + b.w + 8 && wy >= b.y - 22 && wy <= b.y + b.h + 22) return c;
+            }
+            return null;
+        }
+        function nearPin(wx, wy, excl = null) {
+            let best = null, bd = PTOL;
+            components.forEach(c => {
+                if (c === excl) return;
+                compPins(c).forEach(([px, py]) => {
+                    const d = Math.hypot(px - wx, py - wy);
+                    if (d < bd) { bd = d; best = { c, px, py }; }
+                });
+            });
+            return best;
+        }
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // CREATE COMPONENT
+        // ═══════════════════════════════════════════════════════════════════════
+        const PREFIX = { Battery: 'V', Resistor: 'R', LED: 'D', Capacitor: 'C', Inductor: 'L', Switch: 'SW', Diode: 'D', 'Zener Diode': 'ZD', Transistor: 'Q', 'Op-Amp': 'U', Potentiometer: 'RV', LDR: 'RL', PhotoDiode: 'PD', Thermistor: 'RT', Buzzer: 'BZ', Ground: 'GND', Voltmeter: 'VM', Ammeter: 'AM', Breadboard: 'BB', 'Arduino Uno': 'U' };
+        function makeComp(type, x, y, pIn, labelIn) {
+            const db2 = CMPDB[type] || {};
+            const p = pIn ? JSON.parse(JSON.stringify(pIn)) : {};
+            if (!pIn) {
+                // Map DB props to comp props
+                if (db2.R !== undefined) p.R = db2.R;
+                if (db2.V !== undefined) p.V = db2.V;
+                if (db2.C !== undefined) p.C = db2.C;
+                if (db2.L !== undefined) p.L = db2.L;
+                if (db2.st !== undefined) p.st = db2.st;
+                if (db2.β !== undefined) p.β = db2.β;
+                if (db2.G !== undefined) p.G = db2.G;
+                if (db2.Vz !== undefined) p.Vz = db2.Vz;
+                if (db2.Vf !== undefined) p.Vf = db2.Vf;
+                if (db2.W !== undefined) p.W = db2.W;
+                if (db2.lux !== undefined) p.lux = db2.lux;
+                if (db2.T !== undefined) p.T = db2.T;
+                if (db2.freq !== undefined) p.freq = db2.freq;
+                if (db2.Vcc !== undefined) p.Vcc = db2.Vcc;
+                if (db2.rows !== undefined) p.rows = db2.rows;
+                if (db2.cols !== undefined) p.cols = db2.cols;
+                if (db2.pins !== undefined) p.pins = db2.pins;
+                if (db2.type !== undefined) p.type = db2.type;
+            }
+            const pfx = PREFIX[type] || type.substring(0, 2).toUpperCase();
+            cCounter[pfx] = (cCounter[pfx] || 0) + 1;
+            const label = labelIn || pfx + cCounter[pfx];
+            const c = { type, x: snap(x), y: snap(y), p, label, color: db2.color || '#888' };
+            components.push(c); return c;
+        }
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // MOUSE EVENTS
+        // ═══════════════════════════════════════════════════════════════════════
+        function canvasPt(e) {
+            const r = canvas.getBoundingClientRect();
+            return screenToWorld(e.clientX - r.left, e.clientY - r.top);
+        }
+        function onMD(e) {
+            if (e.button !== 0) return;
+            const { x, y } = canvasPt(e);
+            const hit = hitTest(x, y);
+            if (mode === 'wire') {
+                const p = nearPin(x, y, null);
+                if (p) {
+                    if (!wireStart) { wireStart = p; setStatus('Wire started — click another pin to connect'); drawAll(); }
+                    else if (p !== wireStart) {
+                        wires.push({ x1: wireStart.px, y1: wireStart.py, x2: p.px, y2: p.py, color: wireColor });
+                        wireStart = null; snapshot(); updateAll(); setStatus('Wire connected ✓');
+                    }
+                } else { wireStart = null; drawAll(); }
+                return;
+            }
+            if (hit) {
+                dragComp = hit; dragOX = x - hit.x; dragOY = y - hit.y; dragMoved = false;
+                dragStartX = hit.x; dragStartY = hit.y;
+                selComp = hit; openPropPanel(hit); drawAll(); return;
+            }
+            if (mode === 'place' && selType) {
+                const c = makeComp(selType, x, y);
+                snapshot(); updateAll(); setStatus('Placed ' + selType);
+                if (autoSim) simulate();
+                return;
+            }
+            selComp = null; openPropPanel(null); drawAll();
+        }
+        function onMM(e) {
+            const { x, y } = canvasPt(e);
+            lastMouse = { x, y };
+            if (dragComp) {
+                dragComp.x = snap(x - dragOX); dragComp.y = snap(y - dragOY); dragMoved = true;
+                updateWiresForComp(dragComp); drawAll(); return;
+            }
+            if (mode === 'wire' && wireStart) drawAll();
+            if (e.buttons === 4 || (e.buttons === 1 && e.altKey)) {
+                panX += e.movementX; panY += e.movementY; drawAll(); return;
+            }
+            canvas.style.cursor = hitTest(x, y) ? 'grab' : (mode === 'wire' ? 'crosshair' : 'crosshair');
+        }
+        function onMU(e) {
+            if (dragComp && dragMoved) { snapshot(); updateAll(); }
+            dragComp = null;
+        }
+        function onRC(e) {
+            e.preventDefault();
+            const { x, y } = canvasPt(e);
+            const hit = hitTest(x, y);
+            if (hit) { ctxComp = hit; showCtx(e.clientX, e.clientY, hit); }
+        }
+        function onWheel(e) {
+            e.preventDefault();
+            const { x, y } = canvasPt(e);
+            const delta = e.deltaY < 0 ? 0.12 : -0.12;
+            zoomAround(x, y, delta);
+        }
+        function zoomAround(wx, wy, dz) {
+            const nz = Math.min(4, Math.max(0.2, zoom + dz));
+            const sx = wx * zoom + panX, sy = wy * zoom + panY;
+            zoom = nz; panX = sx - wx * nz; panY = sy - wy * nz;
+            drawAll(); document.getElementById('hud-zoom').textContent = Math.round(zoom * 100) + '%';
+        }
+        function zoomBy(dz) { zoomAround((canvas.width / 2 - panX) / zoom, (canvas.height / 2 - panY) / zoom, dz); }
+        function resetZoom() { zoom = 1; panX = 0; panY = 0; drawAll(); document.getElementById('hud-zoom').textContent = '100%'; }
+
+        function updateWiresForComp(c) {
+            const op = c._op || compPins(c).map(p => [...p]);
+            const np = compPins(c);
+            wires.forEach(w => {
+                op.forEach(([ox, oy], i) => {
+                    if (i >= np.length) return;
+                    if (Math.abs(w.x1 - ox) < PTOL && Math.abs(w.y1 - oy) < PTOL) { w.x1 = np[i][0]; w.y1 = np[i][1]; }
+                    if (Math.abs(w.x2 - ox) < PTOL && Math.abs(w.y2 - oy) < PTOL) { w.x2 = np[i][0]; w.y2 = np[i][1]; }
+                });
+            });
+            c._op = np.map(p => [...p]);
+        }
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // CONTEXT MENU
+        // ═══════════════════════════════════════════════════════════════════════
+        function showCtx(cx, cy, c) {
+            const m = document.getElementById('ctx');
+            const sw = c.type === 'Switch';
+            document.getElementById('ctx-toggle').style.display = sw ? 'flex' : 'none';
+            document.getElementById('ctx-sep2').style.display = sw ? 'block' : 'none';
+            m.style.left = cx + 'px'; m.style.top = cy + 'px'; m.classList.add('open');
+        }
+        function hideCtx() { document.getElementById('ctx').classList.remove('open'); }
+        function ctxProps() { if (ctxComp) openPropsModal(ctxComp); hideCtx(); }
+        function ctxDuplicate() {
+            if (!ctxComp) return;
+            const c = makeComp(ctxComp.type, ctxComp.x + 40, ctxComp.y + 40, JSON.parse(JSON.stringify(ctxComp.p)));
+            snapshot(); updateAll(); hideCtx(); toast('Duplicated ' + ctxComp.type, 'ok');
+        }
+        function ctxToggle() { if (ctxComp?.type === 'Switch') { ctxComp.p.st = ctxComp.p.st === 'closed' ? 'open' : 'closed'; drawAll(); updateAll(); } hideCtx(); }
+        function ctxDel() { if (ctxComp) deleteComp(ctxComp); ctxComp = null; hideCtx(); }
+        function deleteComp(c) {
+            const cps = compPins(c);
+            wires = wires.filter(w => !cps.some(([px, py]) => (Math.abs(w.x1 - px) < PTOL && Math.abs(w.y1 - py) < PTOL) || (Math.abs(w.x2 - px) < PTOL && Math.abs(w.y2 - py) < PTOL)));
+            components = components.filter(x => x !== c);
+            if (selComp === c) { selComp = null; openPropPanel(null); }
+            snapshot(); updateAll();
+        }
+        document.addEventListener('click', e => {
+            if (!document.getElementById('ctx').contains(e.target)) hideCtx();
+        });
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // KEYBOARD
+        // ═══════════════════════════════════════════════════════════════════════
+        document.addEventListener('keydown', e => {
+            if (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA') return;
+            const k = e.key;
+            if (k === ' ' || k === 'Enter') { e.preventDefault(); simulate(); return; }
+            if (k === 'w' || k === 'W') setMode('wire');
+            if (k === 'p' || k === 'P') setMode('place');
+            if (k === 'Delete' || k === 'Backspace') { if (selComp) { deleteComp(selComp); } }
+            if (k === 'Escape') { selComp = null; wireStart = null; openPropPanel(null); drawAll(); }
+            if (e.ctrlKey) {
+                if (k === 'z') { e.preventDefault(); undo(); }
+                if (k === 'y') { e.preventDefault(); redo(); }
+                if (k === 's') { e.preventDefault(); showSaveModal(); }
+                if (k === 'r') { e.preventDefault(); resetWorkspace(); }
+                if (k === 'k') { e.preventDefault(); openCalc(); }
+                if (k === 'b') { e.preventDefault(); openBOM(); }
+                if (k === 'q') { e.preventDefault(); stopSim(); }
+                if (k === '=') { e.preventDefault(); zoomBy(0.2); }
+                if (k === '-') { e.preventDefault(); zoomBy(-0.2); }
+            }
+        });
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // HISTORY
+        // ═══════════════════════════════════════════════════════════════════════
+        function snapshot() {
+            history.splice(histIdx + 1);
+            history.push({ comps: components.map(c => ({ ...c, p: { ...c.p } })), wires: wires.map(w => ({ ...w })) });
+            if (history.length > 80) history.shift(); else histIdx++;
+        }
+        function applyHistory(s) {
+            components = s.comps.map(c => ({ ...c, p: { ...c.p } }));
+            wires = s.wires.map(w => ({ ...w }));
+            selComp = null; wireStart = null; openPropPanel(null); drawAll(); updateAll();
+        }
+        function undo() { if (histIdx > 0) { histIdx--; applyHistory(history[histIdx]); setStatus('Undo'); } }
+        function redo() { if (histIdx < history.length - 1) { histIdx++; applyHistory(history[histIdx]); setStatus('Redo'); } }
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // CIRCUIT MATH
+        // ═══════════════════════════════════════════════════════════════════════
+        function effR(c) {
+            switch (c.type) {
+                case 'Battery': return +c.p.R || 0.1;
+                case 'Resistor': return +c.p.R || 100;
+                case 'LED': return +c.p.R || 2;
+                case 'Diode': return +c.p.R || 1;
+                case 'Zener Diode': return +c.p.R || 1;
+                case 'Switch': return c.p.st === 'closed' ? 0.01 : Infinity;
+                case 'Ammeter': return 0.01;
+                case 'Voltmeter': return 1e6;
+                case 'Transistor': case 'Op-Amp': return 10;
+                case 'Buzzer': return +c.p.R || 8;
+                case 'LDR': case 'PhotoDiode': return Math.max(50, 500000 / ((+c.p.lux || 100) + 1));
+                case 'Thermistor': { const T = +c.p.T || 25, B = 3950, R0 = 10000; return R0 * Math.exp(B * (1 / (T + 273) - 1 / 298)); }
+                case 'Potentiometer': return (+c.p.R || 10000) * (+c.p.W || 0.5);
+                case 'Inductor': return 1;
+                case 'Capacitor': return Infinity;
+                case 'Arduino Uno': return 5;
+                default: return +c.p.R || 0.001;
+            }
+        }
+        function calcCircuit() {
+            let V = 0, R = 0, inf = false;
+            components.forEach(c => { if (c.type === 'Battery' || c.type === 'Arduino Uno') V += +(c.p.V || 0); });
+            components.forEach(c => { const r = effR(c); if (r === Infinity) { inf = true; return; } R += r; });
+            if (inf) return { V, R: Infinity, I: 0, P: 0 };
+            if (R <= 0) R = 0.001;
+            const I = V / R; return { V, R, I, P: V * I };
+        }
+        function rcTau() {
+            const R = components.filter(c => c.type === 'Resistor').reduce((s, c) => s + (+c.p.R || 100), 0);
+            const C = components.filter(c => c.type === 'Capacitor').reduce((s, c) => s + (+c.p.C || 100) * 1e-6, 0);
+            return R * C;
+        }
+        function isComplete() {
+            if (!wires.length) return false;
+            const hasSrc = components.some(c => c.type === 'Battery' || c.type === 'Arduino Uno');
+            const hasLoad = components.some(c => ['Resistor', 'LED', 'Diode', 'Buzzer', 'LDR', 'Zener Diode', 'Thermistor', 'PhotoDiode'].includes(c.type));
+            return hasSrc && hasLoad;
+        }
+
+        function getNodeKey(x, y) {
+            return Math.round(x / 10) + "_" + Math.round(y / 10);
+        }
+
+        function buildNodeGraph() {
+            let graph = {};
+            function addConnection(n1, n2) {
+                if (!graph[n1]) graph[n1] = [];
+                if (!graph[n2]) graph[n2] = [];
+                graph[n1].push(n2);
+                graph[n2].push(n1);
+            }
+            wires.forEach(w => {
+                let n1 = getNodeKey(w.x1, w.y1);
+                let n2 = getNodeKey(w.x2, w.y2);
+                addConnection(n1, n2);
+            });
+            return graph;
+        }
+
+        function mapComponentsToNodes() {
+            let map = {};
+            components.forEach(c => {
+                compPins(c).forEach(([px, py]) => {
+                    let node = getNodeKey(px, py);
+                    if (!map[node]) map[node] = [];
+                    map[node].push(c);
+                });
+            });
+            return map;
+        }
+
+        function getReachableNodes(startNode, graph) {
+            let visited = new Set();
+            let stack = [startNode];
+            while (stack.length) {
+                let node = stack.pop();
+                if (visited.has(node)) continue;
+                visited.add(node);
+                (graph[node] || []).forEach(n => {
+                    if (!visited.has(n)) stack.push(n);
+                });
+            }
+            return visited;
+        }
+
+        function isClosedCircuit() {
+            let graph = buildNodeGraph();
+            let compMap = mapComponentsToNodes();
+
+            let battery = components.find(c => c.type === "Battery" || c.type === "Arduino Uno");
+            let ground = components.find(c => c.type === "Ground");
+
+            if (!battery || !ground) return false;
+
+            let reachable = new Set();
+            compPins(battery).forEach(([px, py]) => {
+                let startNode = getNodeKey(px, py);
+                getReachableNodes(startNode, graph).forEach(n => reachable.add(n));
+            });
+
+            let groundNodes = compPins(ground).map(([px, py]) => getNodeKey(px, py));
+            return groundNodes.some(gn => reachable.has(gn));
+        }
+
+        function getLEDState(voltage, current) {
+            const Vf = 2.0; // forward voltage
+            if (voltage < Vf || current <= 0) {
+                return { on: false, brightness: 0 };
+            }
+            return { on: true, brightness: Math.min(current * 50, 1) };
+        }
+
+        function getConnectedComponents() {
+            let connected = new Set();
+            let stack = [];
+
+            let battery = components.find(c => c.type === "Battery" || c.type === "Arduino Uno");
+            if (!battery) return [];
+
+            stack.push(battery);
+
+            while (stack.length > 0) {
+                let current = stack.pop();
+                connected.add(current);
+
+                let cPins = compPins(current);
+
+                wires.forEach(w => {
+                    let near1 = cPins.some(([px, py]) => Math.abs(w.x1 - px) < 15 && Math.abs(w.y1 - py) < 15);
+                    let near2 = cPins.some(([px, py]) => Math.abs(w.x2 - px) < 15 && Math.abs(w.y2 - py) < 15);
+
+                    if (near1 || near2) {
+                        components.forEach(c => {
+                            if (!connected.has(c)) {
+                                let nearC = compPins(c).some(([px, py]) =>
+                                    (Math.abs(px - w.x1) < 15 && Math.abs(py - w.y1) < 15) ||
+                                    (Math.abs(px - w.x2) < 15 && Math.abs(py - w.y2) < 15)
+                                );
+
+                                if (nearC) stack.push(c);
+                            }
+                        });
+                    }
+                });
+            }
+
+            return Array.from(connected);
+        }
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // SIMULATION
+        // ═══════════════════════════════════════════════════════════════════════
+        function simulate() {
+            stopFlowAnim();
+            let activeComponents = getConnectedComponents();
+            if (activeComponents.length < 2) {
+                stopBuzzer();
+                return;
+            }
+
+            let hasGround = activeComponents.some(c => c.type === "Ground");
+            if (!hasGround) {
+                stopBuzzer();
+                document.getElementById("valid-box").innerHTML = '<span style="color:var(--danger)">❌ No Ground - Circuit not complete</span>';
+                return;
+            }
+
+            if (!components.length) { toast('No components placed', 'err'); return; }
+            // Resume AudioContext if suspended (browser autoplay policy)
+            if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+            simRunning = true;
+            document.getElementById('stop-btn').disabled = false;
+            document.getElementById('run-btn').textContent = '⟳ Running…';
+            setTimeout(doSim, 180);
+        }
+        function stopSim() {
+            simRunning = false; stopFlowAnim(); stopBuzzer();
+            document.getElementById('stop-btn').disabled = true;
+            document.getElementById('run-btn').textContent = '▶ RUN';
+            setStatus('⏹ Simulation stopped');
+            components.forEach(c => { c.lit = false; c.buzzing = false; c.glow = ''; c.liveV = undefined; });
+            wires.forEach(w => { w.highlighted = false; w.color = wireColor; });
+            drawAll(); setMeas('—', '—', '—', '—', '—');
+        }
+        function doSim() {
+            if (!simRunning) return;
+            document.getElementById('run-btn').textContent = '▶ RUN';
+            if (!isClosedCircuit()) {
+                toast('Circuit incomplete — check connections and Ground', 'err');
+                stopBuzzer();
+                runValid(); simRunning = false; document.getElementById('stop-btn').disabled = true; return;
+            }
+            const { V, R, I, P } = calcCircuit();
+            const tau = rcTau();
+            setMeas(V.toFixed(4) + ' V', I.toFixed(5) + ' A', P.toFixed(5) + ' W',
+                tau > 0 ? (tau * 1000).toFixed(2) + ' ms' : 'N/A', R === Infinity ? '∞ Ω' : R.toFixed(3) + ' Ω');
+            components.forEach(c => { c.glow = ''; c.lit = false; c.isOn = false; c.buzzing = false; c.liveV = undefined; });
+
+            // ── Safety: no current → kill buzzer immediately ──────────────────
+            if (I <= 0) { stopBuzzer(); setStatus('⚠ No current flowing — check circuit path'); drawAll(); updateAnalysis(); runValid(); refreshAI(); updateOsc(); return; }
+
+            if (I > 1.0) {
+                // Overcurrent — damage mode, no buzzer
+                stopBuzzer();
+                setStatus('💥 OVERCURRENT — components damaged!');
+                toast('Overcurrent! Reduce voltage or add resistance.', 'err');
+                components.forEach(c => { if (['LED', 'Resistor', 'Buzzer'].includes(c.type)) c.glow = '#ff3d5a'; });
+                beep(200, 600);
+            } else if (I > 0.5) {
+                stopBuzzer();
+                setStatus('⚠ High current warning (' + I.toFixed(3) + 'A)');
+                toast('High current warning', 'info');
+                components.forEach(c => { if (['LED', 'Resistor'].includes(c.type)) c.glow = '#ffc107'; });
+                startFlowAnim(I);
+            } else {
+                // Normal operating range
+                setStatus('✅ Simulation OK — ' + V.toFixed(2) + 'V, ' + I.toFixed(4) + 'A');
+                let activeComponents = getConnectedComponents();
+                activeComponents.forEach(c => {
+                    if (c.type === "LED") {
+                        let led = getLEDState(V, I);
+                        c.isOn = led.on;
+                        c.brightness = led.brightness;
+                    } else {
+                        c.lit = false;
+                    }
+                    c.buzzing = c.type === 'Buzzer' && I > 0.005;
+                    const r = effR(c);
+                    if (r > 0 && r < Infinity) c.liveV = (I * r).toFixed(2) + 'V';
+                });
+                wires.forEach(w => { w.highlighted = true; w.color = getCSS('--accent'); });
+                startFlowAnim(I);
+                setTimeout(() => { wires.forEach(w => { w.highlighted = false; w.color = wireColor; }); drawAll(); }, 800);
+
+                // ── Buzzer logic ─────────────────────────────────────────────────
+                const buzzerComp = components.find(c => c.type === 'Buzzer');
+                if (buzzerComp && I > 0.005) {
+                    const rawFreq = +(buzzerComp.p.freq || 2000);
+                    // Modulate pitch with voltage: base freq + V*200, clamped 100–8000 Hz
+                    const dynFreq = Math.min(8000, Math.max(100, rawFreq + V * 50));
+                    // Volume proportional to current, max 0.4 so it's not jarring
+                    const dynVol = Math.min(0.4, I * 4);
+                    startBuzzer(dynFreq, dynVol);
+                } else {
+                    stopBuzzer();
+                }
+            }
+            drawAll(); updateAnalysis(); runValid(); refreshAI(); updateOsc();
+        }
+        function setMeas(v, i, p, rc, r) {
+            document.getElementById('mv').textContent = v;
+            document.getElementById('mi').textContent = i;
+            document.getElementById('mp').textContent = p;
+            document.getElementById('mrc').textContent = rc;
+            document.getElementById('mr').textContent = r;
+        }
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // POWER FLOW ANIMATION
+        // ═══════════════════════════════════════════════════════════════════════
+        let flowStep = 0;
+        function startFlowAnim(I) {
+            stopFlowAnim();
+            if (!wires.length) return;
+            const spd = Math.max(1.5, 8 - I * 6);
+            function tick() {
+                if (!simRunning) return;
+                drawAll();
+                wires.forEach(w => {
+                    const t = ((flowStep * spd) % 100) / 100;
+                    const s1 = Math.abs(w.y2 - w.y1), s2 = Math.abs(w.x2 - w.x1), tot = s1 + s2 || 1;
+                    const d = t * tot; let fx, fy;
+                    if (d < s1) { fx = w.x1; fy = w.y1 + (w.y2 - w.y1) * (d / Math.max(s1, 1)); }
+                    else { const d2 = d - s1; fx = w.x1 + (w.x2 - w.x1) * (d2 / Math.max(s2, 1)); fy = w.y2; }
+                    const sp = worldToScreen(fx, fy);
+                    ctx.save();
+                    ctx.fillStyle = getCSS('--accent2');
+                    ctx.shadowColor = getCSS('--accent2'); ctx.shadowBlur = 8;
+                    ctx.beginPath(); ctx.arc(sp.x, sp.y, 4, 0, Math.PI * 2); ctx.fill();
+                    ctx.restore();
+                });
+                flowStep++; flowAF = requestAnimationFrame(tick);
+            }
+            tick();
+        }
+        function stopFlowAnim() { if (flowAF) { cancelAnimationFrame(flowAF); flowAF = null; } }
+
+        // Web Audio beep
+        function beep(f, d) {
+            try {
+                const ac = new (window.AudioContext || window.webkitAudioContext)();
+                const o = ac.createOscillator(), g = ac.createGain();
+                o.connect(g); g.connect(ac.destination);
+                o.frequency.value = f; g.gain.value = 0.07;
+                o.start(); setTimeout(() => { o.stop(); ac.close(); }, d);
+            } catch (e) { }
+        }
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // OSCILLOSCOPE
+        // ═══════════════════════════════════════════════════════════════════════
+        function updateOsc() {
+            if (oscPaused) return;
+            const oc = document.getElementById('osc-canvas');
+            const cx = oc.getContext('2d');
+            const W = oc.width, H = oc.height;
+            cx.clearRect(0, 0, W, H);
+            cx.fillStyle = getCSS('--bg'); cx.fillRect(0, 0, W, H);
+            // Grid
+            cx.strokeStyle = getCSS('--grid') || '#0f1929'; cx.lineWidth = .5;
+            for (let x = 0; x < W; x += 30) { cx.beginPath(); cx.moveTo(x, 0); cx.lineTo(x, H); cx.stroke(); }
+            for (let y = 0; y < H; y += 24) { cx.beginPath(); cx.moveTo(0, y); cx.lineTo(W, y); cx.stroke(); }
+            cx.strokeStyle = getCSS('--border') || '#1a3050'; cx.lineWidth = .7; cx.setLineDash([4, 4]);
+            cx.beginPath(); cx.moveTo(0, H / 2); cx.lineTo(W, H / 2); cx.stroke(); cx.setLineDash([]);
+            // Signal
+            const { V, R, I } = calcCircuit();
+            const amp = Math.min(V * 4.8, H / 2 - 8) * oscZoom;
+            const mv = document.getElementById('osc-mode').value;
+            if (!V || R === Infinity || I === 0) {
+                cx.fillStyle = getCSS('--subtext'); cx.font = '10px Share Tech Mono'; cx.textAlign = 'center'; cx.fillText('No Signal', W / 2, H / 2 + 4); return;
+            }
+            cx.lineWidth = 1.8;
+            if (mv === 'DC') {
+                const y = H / 2 - amp; cx.fillStyle = getCSS('--accent2') + '33';
+                cx.fillRect(0, y, W, H / 2 - y); cx.strokeStyle = getCSS('--accent2');
+                cx.beginPath(); cx.moveTo(0, y); cx.lineTo(W, y); cx.stroke();
+                cx.fillStyle = getCSS('--accent2'); cx.font = '8px Share Tech Mono'; cx.textAlign = 'left'; cx.fillText(V.toFixed(2) + 'V DC', 4, 10);
+            } else if (mv === 'AC Sine') {
+                cx.strokeStyle = getCSS('--accent'); cx.beginPath();
+                for (let x = 0; x < W; x++) { const y2 = H / 2 + amp * Math.sin(x * .11); x === 0 ? cx.moveTo(x, y2) : cx.lineTo(x, y2); }
+                cx.stroke();
+                cx.fillStyle = getCSS('--accent'); cx.font = '8px Share Tech Mono'; cx.textAlign = 'left'; cx.fillText('AC~' + V.toFixed(1) + 'V', 4, 10);
+            } else if (mv === 'AC Square') {
+                const p2 = Math.floor(62 / Math.max(oscZoom, .1));
+                cx.strokeStyle = getCSS('--purple'); cx.beginPath();
+                for (let x = 0; x < W; x++) { const y2 = H / 2 + (Math.floor(x / p2) % 2 === 0 ? -amp : amp); x === 0 ? cx.moveTo(x, y2) : cx.lineTo(x, y2); }
+                cx.stroke();
+                cx.fillStyle = getCSS('--purple'); cx.font = '8px Share Tech Mono'; cx.textAlign = 'left'; cx.fillText('SQ~' + V.toFixed(1) + 'V', 4, 10);
+            } else if (mv === 'RC Charge') {
+                const tau = rcTau(); cx.strokeStyle = getCSS('--accent3'); cx.beginPath();
+                for (let x = 0; x < W; x++) { const tv = x / 28, r = tau > 0 ? 1 - Math.exp(-tv / (tau + .001)) : 1; const y2 = H - 8 - amp * r; x === 0 ? cx.moveTo(x, y2) : cx.lineTo(x, y2); }
+                cx.stroke();
+                cx.fillStyle = getCSS('--accent3'); cx.font = '8px Share Tech Mono'; cx.textAlign = 'left'; cx.fillText('τ=' + (tau * 1000).toFixed(0) + 'ms', 4, 10);
+            }
+            // Y axis labels
+            cx.fillStyle = getCSS('--subtext'); cx.font = '7px Share Tech Mono'; cx.textAlign = 'right';
+            [0, 0.25, 0.5, 0.75, 1].forEach((t, i) => { cx.fillText((V * (1 - t * 2)).toFixed(1), W - 2, i * H * 0.25 + 8); });
+        }
+        function ozIn() { oscZoom = Math.min(4, oscZoom + .25); updateOsc(); }
+        function ozOut() { oscZoom = Math.max(.25, oscZoom - .25); updateOsc(); }
+        function togglePause() { oscPaused = !oscPaused; document.getElementById('oz-pause').textContent = oscPaused ? '▶' : '⏸'; }
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // ANALYSIS / VALIDATION / AI
+        // ═══════════════════════════════════════════════════════════════════════
+        function updateAll() { updateAnalysis(); runValid(); refreshAI(); updateOsc(); drawAll(); }
+
+        function updateAnalysis() {
+            const { V, R, I, P } = calcCircuit(); const tau = rcTau();
+            const cnt = {};
+            components.forEach(c => { cnt[c.type] = (cnt[c.type] || 0) + 1; });
+            let t = `Voltage:      ${V.toFixed(4)} V\nResistance:   ${R === Infinity ? '∞' : R.toFixed(3)} Ω\nCurrent:      ${I.toFixed(5)} A\nPower:        ${P.toFixed(5)} W\nRC τ:         ${tau > 0 ? (tau * 1000).toFixed(2) + ' ms' : 'N/A'}\n${'─'.repeat(24)}\nComponents:   ${components.length}\nWires:        ${wires.length}\nStatus:       ${isComplete() ? '✓ Ready' : '✗ Incomplete'}\n${'─'.repeat(24)}\n`;
+            Object.entries(cnt).sort().forEach(([n, c]) => { t += `  ${n}: ${c}\n`; });
+            document.getElementById('analysis-box').textContent = t;
+        }
+
+        function runValid() {
+            const types = components.map(c => c.type);
+            const hasSrc = types.some(t => t === 'Battery' || t === 'Arduino Uno');
+            const issues = [];
+            if (!hasSrc && components.length) issues.push(['🔴', 'No voltage source (Battery/Arduino).']);
+            if (!types.includes('Ground') && components.length > 2) issues.push(['🟡', 'No Ground — floating circuit.']);
+            if (!wires.length && components.length > 1) issues.push(['🔴', 'No connections. Press W for Wire Mode.']);
+            if (components.some(c => c.type === 'Switch' && c.p.st === 'open')) issues.push(['🟡', 'Open Switch breaks circuit path.']);
+            if (components.some(c => c.type === 'LED') && !components.some(c => c.type === 'Resistor')) issues.push(['🟡', 'LED without current-limiting resistor!']);
+            const { V, R, I } = calcCircuit();
+            if (R === Infinity) issues.push(['🔴', 'Open circuit detected.']);
+            else if (I > 1) issues.push(['🔴', `Overcurrent! ${I.toFixed(2)}A detected.`]);
+            else if (I > 0.5) issues.push(['🟡', `High current: ${I.toFixed(2)}A.`]);
+            const box = document.getElementById('valid-box');
+            if (!issues.length) { box.innerHTML = '<span style="color:var(--accent2)">✅ No issues detected</span>'; return; }
+            box.innerHTML = issues.map(([ico, msg]) => `<span style="color:${ico === '🔴' ? 'var(--danger)' : 'var(--warn)'}">${ico} ${msg}</span>`).join('<br>');
+        }
+
+        function refreshAI() {
+            const t = components.map(c => c.type); const s = [];
+            if (!components.length) s.push('💡 Start by placing a Battery from the Components panel.');
+            else if (t.includes('LED') && !t.includes('Resistor')) s.push('⚠️ LED without a Resistor will burn out!');
+            else if (!t.some(x => x === 'Battery' || x === 'Arduino Uno')) s.push('🔋 Add a Battery or Arduino as a voltage source.');
+            if (t.includes('Battery') && !t.includes('Ground') && components.length > 2) s.push('🔗 Add a Ground to complete the return path.');
+            if (t.includes('Capacitor') && !t.includes('Resistor')) s.push('🕐 Pair Capacitor with Resistor for RC timing.');
+            if (!wires.length && components.length > 1) s.push('🔌 No wires! Press W to enter Wire Mode, then click two pins.');
+            if (!isComplete() && components.length > 2 && wires.length > 0) s.push('🔁 Circuit incomplete — check all pin connections.');
+            if (t.includes('Arduino Uno')) s.push('🤖 Arduino placed! Connect 5V/GND pins to components.');
+            if (t.filter(x => x === 'Resistor').length > 3) s.push('📊 Multiple resistors — use the Calc tab for series/parallel.');
+            if (!s.length) s.push('✅ Circuit looks good! Press Space or ▶ RUN to simulate.');
+            document.getElementById('ai-box').innerHTML = s.slice(0, 3).join('<br><br>');
+        }
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // PROPERTIES PANEL
+        // ═══════════════════════════════════════════════════════════════════════
+        function openPropPanel(c) {
+            const box = document.getElementById('prop-box');
+            const lbl = document.getElementById('prop-comp-label');
+            box.innerHTML = ''; if (!c) { lbl.textContent = ''; box.innerHTML = '<div style="font-family:var(--font-mono);font-size:10px;color:var(--subtext);padding:6px 0">Click a component</div>'; return; }
+            lbl.textContent = `[${c.type}·${c.label}]`;
+            Object.entries(c.p).forEach(([k, v]) => {
+                const r = document.createElement('div'); r.className = 'prop-row2';
+                const lbl2 = document.createElement('label'); lbl2.textContent = k + ':'; r.appendChild(lbl2);
+                const inp = document.createElement('input'); inp.value = v;
+                const numProps = ['R', 'V', 'C', 'L', 'W', 'lux', 'T', 'freq', 'Vz', 'Vf', 'β', 'G', 'Vcc'];
+                if (numProps.includes(k)) {
+                    inp.type = 'range';
+                    const ranges = { R: [0.01, 100000, 1], V: [0, 100, 0.1], C: [1, 10000, 1], L: [0.1, 1000, 0.1], W: [0, 1, 0.01], lux: [0, 10000, 10], T: [-40, 150, 1], freq: [100, 20000, 100] };
+                    const [mn, mx, st] = ranges[k] || [0, 1000, 1];
+                    inp.min = mn; inp.max = mx; inp.step = st;
+                    const txt = document.createElement('span');
+                    txt.style.cssText = 'font-size:9px;font-family:var(--font-mono);color:var(--accent);min-width:40px;text-align:right';
+                    txt.textContent = v;
+                    inp.oninput = () => { c.p[k] = +inp.value; txt.textContent = inp.value; drawAll(); updateAll(); };
+                    r.appendChild(inp); r.appendChild(txt);
+                } else {
+                    inp.onchange = () => { c.p[k] = isNaN(inp.value) ? inp.value : +inp.value; drawAll(); updateAll(); };
+                    r.appendChild(inp);
+                }
+                box.appendChild(r);
+            });
+            // Label field
+            const lr = document.createElement('div'); lr.className = 'prop-row2';
+            const ll = document.createElement('label'); ll.textContent = 'label:'; lr.appendChild(ll);
+            const li = document.createElement('input'); li.value = c.label;
+            li.onchange = () => { c.label = li.value; drawAll(); };
+            lr.appendChild(li); box.appendChild(lr);
+        }
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // PROPS MODAL
+        // ═══════════════════════════════════════════════════════════════════════
+        let editComp = null;
+        function openPropsModal(c) {
+            editComp = c;
+            document.getElementById('mp-title').textContent = `⚙ ${c.type}  [${c.label}]`;
+            const ff = document.getElementById('mp-fields'); ff.innerHTML = '';
+            Object.entries(c.p).forEach(([k, v]) => {
+                const r = document.createElement('div'); r.className = 'modal-row';
+                const l = document.createElement('label'); l.textContent = k + ':'; r.appendChild(l);
+                const i = document.createElement('input'); i.value = v; i.id = 'mp-' + k; r.appendChild(i); ff.appendChild(r);
+            });
+            const r2 = document.createElement('div'); r2.className = 'modal-row';
+            const l2 = document.createElement('label'); l2.textContent = 'label:'; r2.appendChild(l2);
+            const i2 = document.createElement('input'); i2.value = c.label; i2.id = 'mp-label'; r2.appendChild(i2); ff.appendChild(r2);
+            openM('modal-props');
+        }
+        function saveProps() {
+            if (!editComp) return;
+            Object.keys(editComp.p).forEach(k => {
+                const el = document.getElementById('mp-' + k); if (el) editComp.p[k] = isNaN(el.value) ? el.value : +el.value;
+            });
+            const le = document.getElementById('mp-label'); if (le) editComp.label = le.value;
+            closeM('modal-props'); drawAll(); updateAll(); openPropPanel(editComp);
+            toast('Properties saved', 'ok');
+        }
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // DATABASE SAVE / LOAD
+        // ═══════════════════════════════════════════════════════════════════════
+        let selectedProjId = null;
+
+        function showSaveModal() {
+            const n = document.getElementById('save-name');
+            n.value = 'Circuit ' + (new Date().toLocaleString('en', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }));
+            document.getElementById('save-desc').value = '';
+            openM('modal-save');
+        }
+
+        async function doSave() {
+            const name = document.getElementById('save-name').value.trim();
+            const desc = document.getElementById('save-desc').value.trim();
+            if (!name) { toast('Please enter a circuit name', 'err'); return; }
+            const data = {
+                owner: currentUser, name, description: desc,
+                components: components.map(c => ({ ...c, p: { ...c.p }, color: c.color, label: c.label })),
+                wires: wires.map(w => ({ ...w })),
+                savedAt: new Date().toISOString(),
+                thumbnail: generateThumbnail(),
+            };
+            // Check if updating existing
+            if (selectedProjId) {
+                const ex = await dbGet('circuits', selectedProjId);
+                if (ex && ex.owner === currentUser && ex.name === name) {
+                    data.id = selectedProjId;
+                }
+            }
+            try {
+                const id = await dbPut('circuits', data);
+                if (!data.id) selectedProjId = id;
+                closeM('modal-save');
+                toast(`Circuit "${name}" saved to database ✓`, 'ok');
+                await refreshProjectList();
+                // Update user circuit count
+                const user = await dbGet('users', currentUser);
+                if (user) { user.circuitCount = (await dbGetByIndex('circuits', 'owner', currentUser)).length; await dbPut('users', user); }
+            } catch (e) { toast('Save failed: ' + e.message, 'err'); }
+        }
+
+        function generateThumbnail() {
+            // Simple text thumbnail
+            const cnt = {};
+            components.forEach(c => { cnt[c.type] = (cnt[c.type] || 0) + 1; });
+            return Object.entries(cnt).map(([k, v]) => `${k}×${v}`).join(', ') || 'Empty';
+        }
+
+        async function refreshProjectList() {
+            const wrap = document.getElementById('proj-list-wrap'); wrap.innerHTML = '';
+            if (!currentUser) return;
+            const circuits = await dbGetByIndex('circuits', 'owner', currentUser);
+            circuits.sort((a, b) => new Date(b.savedAt) - new Date(a.savedAt));
+            if (!circuits.length) {
+                wrap.innerHTML = '<div class="empty-proj">No saved circuits yet.<br>Press Ctrl+S to save.</div>'; return;
+            }
+            circuits.forEach(c => {
+                const item = document.createElement('div'); item.className = 'proj-item';
+                if (c.id === selectedProjId) item.classList.add('selected');
+                item.innerHTML = `<div class="pdot"></div><div class="pname" title="${c.name}">${c.name}</div><div class="pinfo">${new Date(c.savedAt).toLocaleDateString()}</div>`;
+                item.addEventListener('click', () => {
+                    document.querySelectorAll('.proj-item').forEach(x => x.classList.remove('selected'));
+                    item.classList.add('selected'); selectedProjId = c.id;
+                });
+                item.addEventListener('dblclick', () => { selectedProjId = c.id; loadSelectedCircuit(); });
+                wrap.appendChild(item);
+            });
+        }
+
+        async function loadSelectedCircuit() {
+            if (!selectedProjId) { toast('Select a circuit first', 'err'); return; }
+            const circ = await dbGet('circuits', selectedProjId);
+            if (!circ || circ.owner !== currentUser) { toast('Circuit not found', 'err'); return; }
+            loadCircuitData(circ);
+            toast(`Loaded "${circ.name}" ✓`, 'ok');
+        }
+
+        function loadCircuitData(circ) {
+            resetState();
+            components = circ.components.map(c => ({ ...c, p: { ...c.p } }));
+            wires = circ.wires.map(w => ({ ...w }));
+            // Re-count labels
+            components.forEach(c => {
+                const m = c.label.match(/^([A-Z]+)(\d+)$/);
+                if (m) { const [, pfx, n] = m; cCounter[pfx] = Math.max(cCounter[pfx] || 0, +n); }
+            });
+            snapshot(); updateAll(); setStatus(`Loaded "${circ.name || 'circuit'}"`);
+        }
+
+        async function deleteSelected() {
+            if (!selectedProjId) { toast('Select a circuit first', 'err'); return; }
+            const circ = await dbGet('circuits', selectedProjId);
+            if (!circ || circ.owner !== currentUser) return;
+            if (!confirm(`Delete "${circ.name}"? This cannot be undone.`)) return;
+            await dbDelete('circuits', selectedProjId);
+            selectedProjId = null; toast('Circuit deleted', 'ok'); await refreshProjectList();
+        }
+
+        async function renameSelected() {
+            if (!selectedProjId) { toast('Select a circuit first', 'err'); return; }
+            const circ = await dbGet('circuits', selectedProjId);
+            if (!circ || circ.owner !== currentUser) return;
+            const nn = prompt('New name:', circ.name);
+            if (!nn || nn === circ.name) return;
+            circ.name = nn; await dbPut('circuits', circ);
+            toast('Renamed to "' + nn + '"', 'ok'); await refreshProjectList();
+        }
+
+        // Auto-save
+        async function doAutoSave() {
+            if (!currentUser || !components.length) return;
+            await dbSetSetting('autosave_' + currentUser, {
+                components: components.map(c => ({ ...c, p: { ...c.p } })),
+                wires: wires.map(w => ({ ...w })),
+                savedAt: new Date().toISOString()
+            });
+        }
+        function startAutoSave() {
+            if (autoSaveTimer) clearInterval(autoSaveTimer);
+            autoSaveTimer = setInterval(() => { doAutoSave(); setDBStatus('Auto-saved', true); setTimeout(() => setDBStatus('Connected', true), 2000); }, 30000);
+        }
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // RESET / TEMPLATES
+        // ═══════════════════════════════════════════════════════════════════════
+        function resetWorkspace() {
+            stopFlowAnim(); stopSim(); stopBuzzer();
+            components = []; wires = []; selComp = null; wireStart = null; cCounter = {};
+            openPropPanel(null); snapshot(); updateAll(); resetZoom();
+            setStatus('Workspace reset'); toast('Workspace cleared', 'info');
+        }
+
+        function loadTemplate(name) {
+            resetWorkspace();
+            TEMPLATES[name].forEach(([type, x, y]) => makeComp(type, x, y));
+            snapshot(); updateAll(); toast('Template loaded: ' + name, 'ok');
+        }
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // BOM
+        // ═══════════════════════════════════════════════════════════════════════
+        function openBOM() {
+            const cnt = {};
+            components.forEach(c => { (cnt[c.type] = cnt[c.type] || { qty: 0, cat: CMPDB[c.type]?.cat || '—', vals: [] }).qty++; cnt[c.type].vals.push(c); });
+            let html = '<table><tr><th>Component</th><th>Qty</th><th>Value</th><th>Category</th></tr>';
+            Object.entries(cnt).forEach(([n, { qty, cat, vals }]) => {
+                const v = vals[0];
+                let val = '—';
+                if (n === 'Resistor') val = v.p.R + 'Ω'; else if (n === 'Capacitor') val = v.p.C + 'µF';
+                else if (n === 'Battery') val = v.p.V + 'V'; else if (n === 'Inductor') val = v.p.L + 'mH';
+                else if (n === 'Arduino Uno') val = '5V/16MHz'; else if (n === 'Zener Diode') val = 'Vz=' + v.p.Vz + 'V';
+                html += `<tr><td>${n}</td><td>${qty}</td><td>${val}</td><td>${cat}</td></tr>`;
+            });
+            html += '</table>';
+            if (!components.length) html = '<div style="text-align:center;padding:20px;color:var(--subtext);font-family:var(--font-mono);font-size:11px">No components in circuit</div>';
+            document.getElementById('bom-content').innerHTML = html;
+            openM('modal-bom');
+        }
+        function exportCSV() {
+            const rows = [['Component', 'Qty', 'Value', 'Category']];
+            const cnt = {};
+            components.forEach(c => { (cnt[c.type] = cnt[c.type] || { qty: 0, cat: CMPDB[c.type]?.cat || '—', vals: [] }).qty++; cnt[c.type].vals.push(c); });
+            Object.entries(cnt).forEach(([n, { qty, cat, vals }]) => {
+                const v = vals[0]; let val = '—';
+                if (n === 'Resistor') val = v.p.R + 'Ω'; else if (n === 'Capacitor') val = v.p.C + 'µF';
+                rows.push([n, qty, val, cat]);
+            });
+            const a = document.createElement('a');
+            a.href = 'data:text/csv,' + encodeURIComponent(rows.map(r => r.join(',')).join('\n'));
+            a.download = 'circuit_bom.csv'; a.click();
+            toast('BOM exported', 'ok');
+        }
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // CALCULATOR
+        // ═══════════════════════════════════════════════════════════════════════
+        function openCalc() { openM('modal-calc'); }
+        function switchCalcTab(id, btn) {
+            document.querySelectorAll('.tab-pane').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.modal-tab').forEach(el => el.classList.remove('active'));
+            document.getElementById('ct-' + id).classList.add('active'); btn.classList.add('active');
+        }
+        function calcOhm() {
+            const v = +document.getElementById('oh-v').value || 0;
+            const i = +document.getElementById('oh-i').value || 0;
+            const r = +document.getElementById('oh-r').value || 0;
+            const p = +document.getElementById('oh-p').value || 0;
+            let res = '';
+            if (v && r) { const I2 = v / r; document.getElementById('oh-i').value = I2.toFixed(6); document.getElementById('oh-p').value = (v * I2).toFixed(6); res = `I = ${I2.toFixed(4)} A\nP = ${(v * I2).toFixed(4)} W`; }
+            else if (v && i) { const R2 = v / i; document.getElementById('oh-r').value = R2.toFixed(4); document.getElementById('oh-p').value = (v * i).toFixed(6); res = `R = ${R2.toFixed(2)} Ω\nP = ${(v * i).toFixed(4)} W`; }
+            else if (i && r) { const V2 = i * r; document.getElementById('oh-v').value = V2.toFixed(4); document.getElementById('oh-p').value = (V2 * i).toFixed(6); res = `V = ${V2.toFixed(2)} V\nP = ${(V2 * i).toFixed(4)} W`; }
+            else if (p && r) { const I2 = Math.sqrt(p / r); document.getElementById('oh-v').value = (I2 * r).toFixed(4); document.getElementById('oh-i').value = I2.toFixed(6); res = `V = ${(I2 * r).toFixed(2)} V\nI = ${I2.toFixed(4)} A`; }
+            const el = document.getElementById('ohm-result'); el.style.display = res ? 'block' : 'none'; el.textContent = res;
+        }
+        function calcSP() {
+            try {
+                const rs = document.getElementById('sp-inp').value.split(',').map(Number).filter(Boolean);
+                const s = rs.reduce((a, b) => a + b, 0);
+                const p = 1 / rs.reduce((a, b) => a + 1 / b, 0);
+                document.getElementById('sp-result').textContent = `Series:   ${s.toFixed(4)} Ω\nParallel: ${p.toFixed(4)} Ω\nRatio:    ${(s / p).toFixed(2)}×\nCount:    ${rs.length} resistors`;
+            } catch (e) { toast('Invalid input', 'err'); }
+        }
+        function calcVD() {
+            const vin = +document.getElementById('vd-vin').value, r1 = +document.getElementById('vd-r1').value, r2 = +document.getElementById('vd-r2').value;
+            if (vin && r1 && r2) document.getElementById('vd-vo').value = (vin * r2 / (r1 + r2)).toFixed(4);
+        }
+        function calcRC() {
+            const R = +document.getElementById('rc-r').value, C = +document.getElementById('rc-c').value * 1e-6;
+            if (R && C) {
+                const tau = R * C, fc = 1 / (2 * Math.PI * tau);
+                document.getElementById('rc-t').value = (tau * 1000).toFixed(4);
+                document.getElementById('rc-f').value = fc.toFixed(4);
+                document.getElementById('rc-5').value = (5 * tau * 1000).toFixed(4);
+            }
+        }
+        function calcLED() {
+            const vs = +document.getElementById('led-vs').value;
+            const vf = +document.getElementById('led-vf').value;
+            const im = +document.getElementById('led-i').value / 1000;
+            if (vs && vf && im) {
+                const R = Math.ceil((vs - vf) / im / 10) * 10;
+                document.getElementById('led-r').value = R;
+                const el = document.getElementById('led-result');
+                el.style.display = 'block';
+                el.textContent = `Use: ${R} Ω resistor\nPower: ${((vs - vf) * im * 1000).toFixed(1)} mW\nNearest E24: ${nearestE24(R)} Ω`;
+            }
+        }
+        function nearestE24(r) {
+            const e24 = [1, 1.1, 1.2, 1.3, 1.5, 1.6, 1.8, 2, 2.2, 2.4, 2.7, 3, 3.3, 3.6, 3.9, 4.3, 4.7, 5.1, 5.6, 6.2, 6.8, 7.5, 8.2, 9.1];
+            const decade = Math.pow(10, Math.floor(Math.log10(r)));
+            const norm = r / decade;
+            const e = e24.reduce((a, b) => Math.abs(b - norm) < Math.abs(a - norm) ? b : a);
+            return Math.round(e * decade);
+        }
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // UI BUILDERS
+        // ═══════════════════════════════════════════════════════════════════════
+        function buildUI() {
+            buildCompList(); buildTemplateList(); buildWireSwatches();
+        }
+
+        function buildCompList() {
+            const wrap = document.getElementById('comp-list'); wrap.innerHTML = '';
+            const cats = {};
+            Object.entries(CMPDB).forEach(([n, d]) => { (cats[d.cat] = cats[d.cat] || []).push([n, d]); });
+            Object.entries(cats).forEach(([cat, items]) => {
+                const s = document.createElement('div'); s.className = 'l-sect'; s.textContent = cat.toUpperCase(); wrap.appendChild(s);
+                items.forEach(([name, d]) => {
+                    const btn = document.createElement('button'); btn.className = 'comp-item';
+                    btn.dataset.name = name; btn.dataset.cat = d.cat.toLowerCase();
+                    btn.innerHTML = `<span class="cdot" style="background:${d.color};color:${d.color}"></span><span class="cname">${name}</span><span class="ccat">${d.cat}</span>`;
+                    btn.addEventListener('click', () => selectType(name, btn));
+                    btn.addEventListener('mouseenter', e => showTip(e, d.tip));
+                    btn.addEventListener('mouseleave', hideTip);
+                    wrap.appendChild(btn);
+                });
+            });
+        }
+
+        function buildTemplateList() {
+            const wrap = document.getElementById('tpl-list'); wrap.innerHTML = '';
+            const s = document.createElement('div'); s.className = 'l-sect'; s.textContent = 'CIRCUIT TEMPLATES'; wrap.appendChild(s);
+            Object.keys(TEMPLATES).forEach(n => {
+                const btn = document.createElement('button'); btn.className = 'tpl-item'; btn.textContent = n;
+                btn.addEventListener('click', () => loadTemplate(n)); wrap.appendChild(btn);
+            });
+        }
+
+        function buildWireSwatches() {
+            const wrap = document.getElementById('wire-swatches'); wrap.innerHTML = '';
+            const colors = ['#00d4ff', '#00ff88', '#ff3d5a', '#ffc107', '#b060ff', '#ff4da6', '#ffffff', '#00ffff', '#ff6b35', '#88ff00', '#ff8c00', '#00aaff'];
+            colors.forEach((c, i) => {
+                const s = document.createElement('div'); s.className = 'wswatch' + (i === 0 ? ' active' : ''); s.style.background = c;
+                s.addEventListener('click', () => { wireColor = c; document.querySelectorAll('.wswatch').forEach(x => x.classList.remove('active')); s.classList.add('active'); });
+                wrap.appendChild(s);
+            });
+        }
+
+        function selectType(name, btn) {
+            selType = name; setMode('place');
+            document.querySelectorAll('.comp-item').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            setStatus('Placing: ' + name);
+        }
+
+        function setMode(m) {
+            mode = m; wireStart = null; drawAll();
+            const badge = document.getElementById('canvas-mode-badge');
+            badge.className = '';
+            if (m === 'wire') { badge.textContent = '〰 WIRE MODE'; badge.className = 'wire'; }
+            else { badge.textContent = '● PLACE MODE'; badge.className = 'place'; }
+            document.getElementById('mode-place-btn').classList.toggle('active', m === 'place');
+            document.getElementById('mode-wire-btn').classList.toggle('active', m === 'wire');
+            setStatus(m === 'wire' ? 'Wire Mode — click two pins' : 'Place Mode');
+        }
+
+        function switchLTab(id, btn) {
+            document.querySelectorAll('.l-pane').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.l-tab').forEach(b => b.classList.remove('active'));
+            document.getElementById('lpane-' + id).classList.add('active'); btn.classList.add('active');
+        }
+
+        function filterComps() {
+            const q = document.getElementById('comp-search').value.toLowerCase();
+            document.querySelectorAll('.comp-item').forEach(btn => {
+                btn.style.display = (btn.dataset.name.toLowerCase().includes(q) || btn.dataset.cat.includes(q)) ? '' : 'none';
+            });
+        }
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // TOOLTIP / TOAST / STATUS / HUD
+        // ═══════════════════════════════════════════════════════════════════════
+        let tipTimer = null;
+        function showTip(e, txt) {
+            clearTimeout(tipTimer);
+            tipTimer = setTimeout(() => {
+                const t = document.getElementById('tip');
+                t.textContent = txt; t.style.display = 'block';
+                t.style.left = (e.clientX + 14) + 'px'; t.style.top = (e.clientY + 14) + 'px';
+            }, 500);
+        }
+        function hideTip() { clearTimeout(tipTimer); document.getElementById('tip').style.display = 'none'; }
+
+        function toast(msg, type = 'info') {
+            const wrap = document.getElementById('toast-wrap');
+            const t = document.createElement('div'); t.className = 'toast ' + type;
+            const icons = { ok: '✓', err: '✗', info: 'ℹ' };
+            t.innerHTML = `<span>${icons[type] || 'ℹ'}</span>${msg}`;
+            wrap.appendChild(t); setTimeout(() => t.remove(), 3200);
+        }
+        function setStatus(msg) { document.getElementById('status-msg').textContent = msg; }
+        function setDBStatus(msg, ok) { document.getElementById('db-label').textContent = msg; document.getElementById('db-dot').style.background = ok ? 'var(--accent2)' : 'var(--danger)'; }
+        function updateHUD() {
+            document.getElementById('hud-comps').textContent = components.length;
+            document.getElementById('hud-wires').textContent = wires.length;
+            document.getElementById('hud-zoom').textContent = Math.round(zoom * 100) + '%';
+        }
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // MINI-MAP
+        // ═══════════════════════════════════════════════════════════════════════
+        function updateMiniMap() {
+            const mm = document.getElementById('minimap');
+            if (!mm) return;
+            let mc = mm.querySelector('canvas');
+            if (!mc) { mc = document.createElement('canvas'); mc.width = 120; mc.height = 80; mm.appendChild(mc); }
+            const mx = mc.getContext('2d');
+            mx.clearRect(0, 0, 120, 80);
+            mx.fillStyle = getCSS('--bg'); mx.fillRect(0, 0, 120, 80);
+            if (!components.length) return;
+            // Compute bounds
+            let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+            components.forEach(c => { minX = Math.min(minX, c.x); minY = Math.min(minY, c.y); maxX = Math.max(maxX, c.x + 60); maxY = Math.max(maxY, c.y + 60); });
+            const scx = 100 / (maxX - minX + 1), scy = 70 / (maxY - minY + 1), sc = Math.min(scx, scy, 1);
+            const ox = 10, oy = 5;
+            wires.forEach(w => {
+                mx.strokeStyle = getCSS('--wire') + '88'; mx.lineWidth = 1;
+                mx.beginPath(); mx.moveTo(ox + (w.x1 - minX) * sc, oy + (w.y1 - minY) * sc); mx.lineTo(ox + (w.x2 - minX) * sc, oy + (w.y2 - minY) * sc); mx.stroke();
+            });
+            components.forEach(c => {
+                mx.fillStyle = c.color || '#888';
+                mx.fillRect(ox + (c.x - minX) * sc, oy + (c.y - minY) * sc, 8, 6);
+            });
+        }
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // MODAL HELPERS
+        // ═══════════════════════════════════════════════════════════════════════
+        function openM(id) { document.getElementById(id).classList.add('open'); }
+        function closeM(id) { document.getElementById(id).classList.remove('open'); }
+        function openBOM2() { openBOM(); }
+        function openHelp() { openM('modal-help'); }
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // STARTUP
+        // ═══════════════════════════════════════════════════════════════════════
+        async function boot() {
+            setDBStatus('Connecting…', false);
+            try {
+                await initDB();
+                setDBStatus('Connected ✓', true);
+                await updateUsersBadge();
+                // Keyboard auth shortcut
+                document.getElementById('au').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('ap').focus(); });
+                document.getElementById('ap').addEventListener('keydown', e => { if (e.key === 'Enter') doAuth(); });
+                document.getElementById('auth-submit-btn').addEventListener('click', doAuth);
+                // Try auto-login last user
+                const lastUser = await dbGetSetting('lastUser');
+                if (lastUser) { document.getElementById('au').value = lastUser; }
+            } catch (err) {
+                setDBStatus('DB Error', 'error');
+                console.error('IndexedDB failed:', err);
+                toast('Database error — using fallback storage', 'err');
+            }
+        }
+
+        boot();
+    </script>
+</body>
+
+</html>
